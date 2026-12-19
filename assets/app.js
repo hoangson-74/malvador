@@ -35,7 +35,7 @@
   qs('#drawer-close')?.addEventListener('click', () => toggleDrawer(false));
   qsa('.drawer a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
 
-  /* 3. Seedance 2.6 Video Integration (auto-activates seamlessly if anh/malvador-seedance.mp4 exists!) */
+  /* 3. Seedance 2.5 Video Integration (live Hero loop + scroll-scrubbing + click-to-spray) */
   const cinemaStage = qs('#cinema-stage');
   const seedanceLayer = qs('#seedance-layer');
   const seedanceVideo = qs('#seedance-video');
@@ -43,14 +43,21 @@
   const mbVideo = qs('#mb-video');
   const mbBottle = qs('#mb-bottle');
   let hasSeedance = false;
-  let videoDur = 0;
+  let videoDur = 10.0;
   let sprayBurstUntil = 0;
 
-  const activateSeedance = () => {
+  const activateDesktopSeedance = () => {
     hasSeedance = true;
-    videoDur = seedanceVideo?.duration || 10;
+    if (seedanceVideo?.duration && isFinite(seedanceVideo.duration)) {
+      videoDur = seedanceVideo.duration;
+    }
     cinemaStage?.classList.add('has-seedance');
     seedanceLayer?.classList.add('active');
+    if (window.scrollY < 45 && window.innerWidth > 768) {
+      seedanceVideo?.play?.().catch(() => {});
+    }
+  };
+  const activateMobileSeedance = () => {
     if (mbVideoBox && mbBottle) {
       mbVideoBox.classList.add('active');
       mbBottle.classList.add('hidden');
@@ -58,8 +65,14 @@
     }
   };
   if (seedanceVideo) {
-    seedanceVideo.addEventListener('loadedmetadata', activateSeedance);
-    if (seedanceVideo.readyState >= 1) activateSeedance();
+    seedanceVideo.addEventListener('loadedmetadata', activateDesktopSeedance);
+    seedanceVideo.addEventListener('canplay', activateDesktopSeedance, { once: true });
+    if (seedanceVideo.readyState >= 1) activateDesktopSeedance();
+  }
+  if (mbVideo) {
+    mbVideo.addEventListener('loadedmetadata', activateMobileSeedance);
+    mbVideo.addEventListener('canplay', activateMobileSeedance, { once: true });
+    if (mbVideo.readyState >= 1) activateMobileSeedance();
   }
 
   /* 4. Canvas: Dust + Flowing Silk Particle Filaments + Spray Mist */
@@ -197,14 +210,21 @@
 
     if (sprayBtn) sprayBtn.classList.toggle('hidden', w4 > 0.25);
 
-    // Map scroll across Acts I -> IV smoothly onto Seedance 10s timeline (with spray peak right at Act II!)
-    const scrollFrac = clamp(sy / Math.max(tGal - vh * 0.6, 1), 0, 1);
-    const vidTime = scrollFrac * Math.max(videoDur - 0.1, 0.1);
+    // Map scroll across Acts I -> IV onto exact Seedance 2.5 beats:
+    // Act I (Hero top) -> live autoplay loop; scrolling into Act II scrubs cap lift & explosive spray (3.2s -> 6.6s);
+    // Act III (SensFeel) -> swirling oud smoke & gold embers (6.6s -> 8.8s); Act IV (Glass Vault) -> heroic front bottle (9.5s)!
+    const p1 = smoothstep(45, tScent + vh * 0.15, sy);
+    const p2 = smoothstep(tScent + vh * 0.15, tSens + vh * 0.15, sy);
+    const p3 = smoothstep(tSens + vh * 0.15, tVault + vh * 0.12, sy);
+    let vidTime = lerp(1.5, 5.65, p1);
+    vidTime = lerp(vidTime, 8.15, p2);
+    vidTime = lerp(vidTime, Math.min(9.55, Math.max(videoDur - 0.35, 1)), p3);
 
     return {
       bx, by, scale, rotY, rotZ,
       stageOpacity: 1 - w4, wordOpacity, wordX,
-      vaultOpacity, vaultY, ribbonOpacity, vidTime
+      vaultOpacity, vaultY, ribbonOpacity, vidTime,
+      heroLive: sy < 45
     };
   };
 
@@ -246,11 +266,15 @@
         glassVault.style.transform = `translate3d(${(cur.bx + smx * 8).toFixed(1)}px, ${(cur.vaultY + smy * 6).toFixed(1)}px, 0)`;
       }
       if (hasSeedance && seedanceLayer && seedanceVideo) {
-        seedanceLayer.style.transform = `translate3d(${(cur.bx * 0.92).toFixed(1)}px, ${(cur.by * 0.55).toFixed(1)}px, 0) scale(${cur.scale.toFixed(3)})`;
-        // When user clicks "Xịt thử", let Seedance play forward through the spray sequence; otherwise scrub smoothly by scroll!
-        if (now > sprayBurstUntil) {
+        seedanceLayer.style.transform = `translate3d(${(cur.bx * 0.88).toFixed(1)}px, ${(cur.by * 0.45).toFixed(1)}px, 0) scale(${cur.scale.toFixed(3)})`;
+        // On Hero top (scrollY < 45) OR during active spray click burst: PLAY LIVE!
+        // When scrolling down through Acts II–IV: smooth Apple-style 1:1 scroll-scrubbing!
+        if (tgt.heroLive || now < sprayBurstUntil) {
+          if (seedanceVideo.paused) seedanceVideo.play().catch(() => {});
+          cur.vidTime = seedanceVideo.currentTime || 0;
+        } else {
           if (!seedanceVideo.paused) seedanceVideo.pause();
-          if (Math.abs(seedanceVideo.currentTime - cur.vidTime) > 0.03) {
+          if (Math.abs(seedanceVideo.currentTime - cur.vidTime) > 0.035) {
             try { seedanceVideo.currentTime = cur.vidTime; } catch (_e) {}
           }
         }
@@ -315,21 +339,28 @@
   };
   requestAnimationFrame(loop);
 
-  /* 7. Interactive Spray Action */
+  /* 7. Interactive Spray Action (jumps straight to exact 4.1s Seedance spray burst!) */
   const triggerSpray = () => {
-    sprayBurstUntil = performance.now() + 3400;
-    if (hasSeedance && seedanceVideo) {
+    sprayBurstUntil = performance.now() + 5200;
+    if (W > 768 && hasSeedance && seedanceVideo) {
       try {
-        // Jump straight into the spray moment (~3.2s) and play forward!
-        seedanceVideo.currentTime = Math.min(3.2, Math.max(0, videoDur * 0.32));
+        seedanceVideo.currentTime = 4.1;
         seedanceVideo.play().catch(() => {});
+      } catch (_e) {}
+    } else if (W <= 768 && mbVideo && mbVideoBox?.classList.contains('active')) {
+      try {
+        mbVideo.currentTime = 4.1;
+        mbVideo.play().catch(() => {});
       } catch (_e) {}
     } else {
       mbBottle?.classList.add('is-open');
       setTimeout(() => mbBottle?.classList.remove('is-open'), 2200);
     }
     let ox = W * 0.5 + cur.bx, oy = H * 0.34 + cur.by;
-    if (W <= 768 && mbBottle && !mbBottle.classList.contains('hidden')) {
+    if (W <= 768 && mbVideoBox?.classList.contains('active')) {
+      const rc = mbVideoBox.getBoundingClientRect();
+      ox = rc.left + rc.width * 0.5; oy = rc.top + rc.height * 0.32;
+    } else if (W <= 768 && mbBottle && !mbBottle.classList.contains('hidden')) {
       const rc = mbBottle.getBoundingClientRect();
       ox = rc.left + rc.width * 0.52; oy = rc.top + rc.height * 0.14;
     }
@@ -337,6 +368,7 @@
   };
   sprayBtn?.addEventListener('click', triggerSpray);
   qs('#mb-spray')?.addEventListener('click', triggerSpray);
+  mbVideoBox?.addEventListener('click', triggerSpray);
   mbBottle?.addEventListener('click', triggerSpray);
 
   /* 8. Scent Row Spotlight Shift */
@@ -353,7 +385,17 @@
       const cols = RAYS[row.dataset.tier] || RAYS.dau;
       godRay?.style.setProperty('--ray-core', cols[0]);
       godRay?.style.setProperty('--ray-mid', cols[1]);
-      if (W > 768) spawnMist(W * 0.5 + cur.bx, H * 0.34 + cur.by, 46);
+      if (W > 768) {
+        spawnMist(W * 0.5 + cur.bx, H * 0.34 + cur.by, 46);
+        if (hasSeedance && seedanceVideo) {
+          const tierT = { dau: 4.9, giua: 6.1, cuoi: 7.8 }[row.dataset.tier] || 5.5;
+          sprayBurstUntil = performance.now() + 2600;
+          try {
+            seedanceVideo.currentTime = tierT;
+            seedanceVideo.play().catch(() => {});
+          } catch (_e) {}
+        }
+      }
     });
   });
 

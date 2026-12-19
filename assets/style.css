@@ -297,7 +297,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-text-stroke: 1px rgba(248, 214, 148, 0.2);
 }
 
-/* Seedance 16:9 Cinema Video Layer (blends invisibly on pure #050507!) */
+/* Seedance 16:9 Cinema Video Layer (blends invisibly into #050507 & god-ray!) */
 .seedance-layer {
   position: absolute;
   inset: 0;
@@ -305,17 +305,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   align-items: center;
   justify-content: center;
   opacity: 0;
+  mix-blend-mode: lighten;
   transition: opacity 0.6s ease;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 .seedance-layer.active { opacity: 1; }
 .seedance-video {
-  width: min(100vw, 1520px);
-  height: min(100vh, 880px);
+  width: min(94vw, 1340px);
+  max-height: 82vh;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, transparent 96%);
-  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.78) 66%, transparent 98%);
+  mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.78) 66%, transparent 98%);
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 /* Luminous Glass Armor Chamber (Act IV — Under glass) */
@@ -443,6 +446,10 @@ main { position: relative; z-index: 10; }
   grid-template-columns: minmax(0, 1fr) minmax(240px, 0.85fr) minmax(0, 0.92fr);
   align-items: end;
   gap: 28px;
+}
+@media (min-width: 1025px) {
+  .hero-grid > .hero-right { grid-column: 3; }
+  .vault-grid > :last-child { grid-column: 3; }
 }
 .hero-title {
   font-family: var(--font-serif);
@@ -883,16 +890,23 @@ main { position: relative; z-index: 10; }
   }
   .mb-video-box {
     position: relative;
-    width: 100%;
-    max-width: 340px;
-    aspect-ratio: 16 / 10;
+    width: calc(100% + 40px);
+    max-width: 440px;
+    margin: 0 -20px;
+    aspect-ratio: 16 / 9;
     display: none;
+    cursor: pointer;
+    mix-blend-mode: lighten;
   }
   .mb-video-box.active { display: block; }
   .mb-video-box video {
     width: 100%; height: 100%; object-fit: cover;
-    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.78) 66%, transparent 98%);
+    mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.78) 66%, transparent 98%);
+    -webkit-touch-callout: none;
+    user-select: none;
   }
+  main { z-index: auto; }
   .mb-bottle {
     position: relative;
     width: 170px;
