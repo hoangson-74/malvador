@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MALVADOR — Nước Hoa Nam 30 ml | SENSFEEL™ FOR HIM · Thức Tỉnh Bản Lĩnh Chiến Binh</title>
+  <meta name="description" content="Nước hoa nam Malvador 30 ml của Công ty TNHH Dược mỹ phẩm Umibio. Phức hợp SENSFEEL™ FOR HIM, hương tiêu hồng cay nhẹ, trầm hương ấm và da thuộc nam tính. Phiếu công bố 1037/25/CBMP-HY.">
+  <meta name="theme-color" content="#050507">
+  <meta property="og:title" content="MALVADOR — Nước Hoa Nam 30 ml | SENSFEEL™ FOR HIM">
+  <meta property="og:description" content="Thức tỉnh bản lĩnh chiến binh. Hương gỗ nam tính, tiêu hồng cay nhẹ, trầm hương ấm và da thuộc. Phân phối chính hãng bởi Dược mỹ phẩm Umibio.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="anh/mau-mist-1.webp">
+  <link rel="icon" type="image/png" href="anh/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- Scroll Hairline Progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Warrior Helmet Ignition Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-crest">
+      <img src="anh/logo-helmet-gold.webp" alt="Logo mũ giáp Malvador">
+    </div>
+    <div class="preloader-word">MALVADOR</div>
+    <div class="preloader-bar"></div>
+  </div>
+
+  <!-- Ambient Canvas: Volumetric Dust + Flowing 3D Filament Ribbons + Spray Mist -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed 3D Cinema Stage: Volumetric Spotlight + Colossal Wordmark + Glass Vault + Flying Bottle -->
+  <div class="cinema-stage" id="cinema-stage" aria-hidden="true">
+    <div class="god-ray" id="god-ray"></div>
+    <div class="giant-wordmark" id="giant-wordmark"><span>MALVADOR</span></div>
+    <div class="warrior-ring" id="warrior-ring"></div>
+
+    <!-- Luminous Glass Armor Chamber (Act IV) -->
+    <div class="glass-vault" id="glass-vault">
+      <span class="glass-rib r1"></span>
+      <span class="glass-rib r2"></span>
+    </div>
+
+    <!-- Levitating 3D Real Malvador Bottle -->
+    <div class="bottle-anchor" id="bottle-anchor">
+      <div class="bottle-aura"></div>
+      <div class="bottle-3d" id="bottle-3d">
+        <img class="bottle-layer capped" src="anh/bottle-capped.webp" alt="Chai nước hoa nam Malvador 30 ml" draggable="false">
+        <img class="bottle-layer open" src="anh/bottle-open.webp" alt="Vòi xịt mạ vàng Malvador 30 ml" draggable="false">
+        <div class="bottle-glint"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Interactive Spray Trigger (Desktop) -->
+  <button type="button" class="spray-pill" id="spray-pill" aria-label="Xịt thử mùi hương Malvador">
+    <span class="spray-dot"></span>
+    <span>Xịt thử Malvador</span>
+  </button>
+
+  <!-- Minimal Dark Luxury Header -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-lockup" aria-label="Malvador Trang chủ">
+      <img class="brand-helmet" src="anh/logo-helmet-gold.webp" alt="Mũ giáp chiến binh Malvador" draggable="false">
+      <span class="brand-text">
+        <span class="brand-name">MALVADOR</span>
+        <span class="brand-sub">BY UMIBIO · 30 ML</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#hero" class="active">Bản lĩnh</a>
+      <a href="#tang-huong">Tầng hương</a>
+      <a href="#sensfeel">SensFeel™</a>
+      <a href="#thiet-ke">Lớp giáp</a>
+      <a href="#khoanh-khac">Khoảnh khắc</a>
+      <a href="#dat-hang">Đặt hàng</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#dat-hang" class="btn-outline-lux">Chọn Malvador</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Luxury Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="brand-lockup">
+        <img class="brand-helmet" src="anh/logo-helmet-gold.webp" alt="Malvador">
+        <span class="brand-text">
+          <span class="brand-name">MALVADOR</span>
+          <span class="brand-sub">THỨC TỈNH BẢN LĨNH CHIẾN BINH</span>
+        </span>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Đóng menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#hero">Bản lĩnh chiến binh <small>01</small></a>
+      <a href="#tang-huong">Ba tầng hương <small>02</small></a>
+      <a href="#sensfeel">SensFeel™ For Him <small>03</small></a>
+      <a href="#thiet-ke">Lớp giáp hổ phách <small>04</small></a>
+      <a href="#khoanh-khac">Một đêm · Ba khoảnh khắc <small>05</small></a>
+      <a href="#phap-ly">Pháp lý &amp; Công bố <small>06</small></a>
+    </nav>
+
+    <div class="drawer-foot">
+      <a href="#dat-hang" class="btn-solid-lux" style="width:100%">Đặt Malvador Chính Hãng</a>
+      <a href="tel:0886086515" class="btn-outline-lux" style="width:100%">Hotline UMIBIO · 0886 086 515</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         ACT I — HERO: THE FLYING WARRIOR BOTTLE IN VOLUMETRIC SPOTLIGHT
+         ==================================================================== -->
+    <section class="act act-hero" id="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <span class="eyebrow">Nước hoa nam · 30 ml · Chính hãng UMIBIO</span>
+            <h1 class="hero-title">
+              Bản lĩnh
+              <em>chiến binh.</em>
+            </h1>
+            <p class="hero-tagline">Cay lúc chạm · Trầm khi gần · Sâu trong bóng tối</p>
+          </div>
+
+          <!-- Center column leaves breathing room for the Desktop 3D Flying Bottle; shows interactive bottle on Mobile -->
+          <div class="hero-center-spacer">
+            <div class="mobile-hero-bottle">
+              <div class="mobile-hero-word">MALVADOR</div>
+              <div class="mb-aura"></div>
+              <div class="mb-bottle-wrap" id="mb-bottle-wrap" title="Chạm để xịt thử">
+                <img class="capped" src="anh/bottle-capped.webp" alt="Chai nước hoa nam Malvador 30 ml" draggable="false">
+                <img class="open" src="anh/bottle-open.webp" alt="Vòi xịt vàng Malvador 30 ml" draggable="false">
+              </div>
+              <button type="button" class="mb-spray-btn" id="mb-spray-btn">
+                <span class="spray-dot"></span>
+                <span>Chạm xịt thử hương</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-spec-line">SENSFEEL™ FOR HIM · CBMP 1037/25/CBMP-HY</div>
+            <p class="hero-desc">
+              Kết hợp tiêu hồng cay nhẹ, trầm hương ấm áp và dấu hương da thuộc – hổ phách cùng phức hợp <strong>SENSFEEL™ FOR HIM</strong> giúp đánh thức sức hút tự nhiên đầy bản lĩnh của phái mạnh.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#dat-hang" class="btn-solid-lux">Sở hữu Malvador</a>
+              <a href="#tang-huong" class="btn-text-lux">Khám phá công thức <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <i></i>
+        <span>Cuộn để cảm nhận tầng hương</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT II — CÔNG THỨC & 3 TẦNG HƯƠNG (Bottle glides left, uncapped gold nozzle)
+         ==================================================================== -->
+    <section class="act act-formula" id="tang-huong">
+      <div class="wrap">
+        <div class="formula-layout">
+          <div class="formula-bottle-slot" aria-hidden="true"></div>
+
+          <div class="formula-panel reveal">
+            <span class="eyebrow">Công thức 01 · Malvador 30 ml</span>
+            <h2 class="section-heading">Cay lúc chạm. <span>Trầm khi gần.</span></h2>
+            <p class="section-lead">
+              Tiêu hồng thoáng cay trên cổ tay. Khi da ấm lên, trầm hương dần rõ nét. Đến cuối buổi hẹn, da thuộc và hổ phách vẫn còn vương lại trên cổ áo.
+            </p>
+
+            <div class="tier-tabs" role="tablist" aria-label="Chọn tầng hương Malvador">
+              <button type="button" class="tier-tab active" data-tier="dau" role="tab">
+                <small>Tầng 01 · Mở đầu</small>
+                <strong>Hương đầu</strong>
+              </button>
+              <button type="button" class="tier-tab" data-tier="giua" role="tab">
+                <small>Tầng 02 · Chạm gần</small>
+                <strong>Hương giữa</strong>
+              </button>
+              <button type="button" class="tier-tab" data-tier="cuoi" role="tab">
+                <small>Tầng 03 · Dấu ấn</small>
+                <strong>Hương cuối</strong>
+              </button>
+            </div>
+
+            <table class="ledger-table" aria-label="Chi tiết các nốt hương Malvador">
+              <thead>
+                <tr>
+                  <th>Nguyên liệu hương</th>
+                  <th>Sắc thái</th>
+                  <th>Độ đậm</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+
+            <div class="tier-story">
+              <span id="tier-story-text"></span>
+              <span class="tier-time" id="tier-time-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT III — SENSFEEL™ FOR HIM & FLOWING PARTICLE FILAMENTS
+         ==================================================================== -->
+    <section class="act act-sensfeel" id="sensfeel">
+      <div class="wrap">
+        <div class="sensfeel-grid">
+          <div class="sensfeel-left reveal">
+            <span class="eyebrow">Hoạt chất độc quyền · Provital (Tây Ban Nha)</span>
+            <h2 class="section-heading">Sức hút tự nhiên. <span>Mùi hương riêng anh.</span></h2>
+            <p class="section-lead">
+              Khi nàng ghé lại đủ gần để nói nhỏ, đó là lúc mùi hương riêng trên làn da anh lên tiếng. Phức hợp <strong>SENSFEEL™ FOR HIM</strong> kết hợp chiết xuất rễ <em>Coleus Forskohlii</em> và lá trà <em>Camellia Sinensis</em> hỗ trợ cơ thể nam giới sản sinh tín hiệu mùi tự nhiên đầy cuốn hút.
+            </p>
+          </div>
+
+          <div aria-hidden="true"></div>
+
+          <div class="sensfeel-right reveal">
+            <div class="big-metric">30 ml</div>
+            <div class="active-cards">
+              <div class="active-pill-card">
+                <b>SENSFEEL™ FOR HIM</b>
+                <p>Hỗ trợ sản sinh pheromone tự nhiên nhằm tăng sức hút với phái nữ theo tài liệu nguyên liệu từ Provital.</p>
+              </div>
+              <div class="active-pill-card">
+                <b>POLYCITRONELLOL · KHÓA TẦNG HƯƠNG</b>
+                <p>Chất giữ hương giúp các phân tử hương bay chậm hơn trên da và cổ áo. Độ lưu hương tùy làn da, thời tiết và cách xịt.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT IV — LỚP GIÁP HỔ PHÁCH (Luminous Glass Chamber locks around bottle)
+         ==================================================================== -->
+    <section class="act act-vault" id="thiet-ke">
+      <div class="wrap">
+        <div class="vault-grid">
+          <div class="reveal">
+            <span class="eyebrow">Thiết kế chiến binh</span>
+            <div class="vault-word-left">Lớp giáp</div>
+            <p class="vault-copy-left">
+              Vỏ hộp đen nhám dập bạc ánh kim hình chiếc mũ giáp chiến binh bắt sáng ngay khi xoay nhẹ. Bên trong khay nhung đen là thân chai vuông 30 ml đầm tay — đen sâu ở vai và chuyển dần xuống sắc hổ phách rực lửa nơi đáy thủy tinh.
+            </p>
+          </div>
+
+          <!-- Center column displays Desktop fixed Glass Vault; shows inline Mobile Glass Vault on phones -->
+          <div>
+            <div class="mobile-vault-showcase">
+              <div class="mb-vault-cylinder">
+                <img src="anh/bottle-capped.webp" alt="Chai nước hoa Malvador trong lồng kính" draggable="false">
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="vault-word-right">hổ phách.</div>
+            <div class="vault-specs">
+              <div class="vault-spec-item">
+                <small>Thân chai &amp; Đầu xịt</small>
+                <strong>Thủy tinh vuông 30 ml · Vòi mạ vàng</strong>
+              </div>
+              <div class="vault-spec-item">
+                <small>Số tiếp nhận công bố</small>
+                <strong>1037/25/CBMP-HY · Sở Y tế Hưng Yên</strong>
+              </div>
+              <div class="vault-spec-item">
+                <small>Chịu trách nhiệm sản phẩm</small>
+                <strong>Dược mỹ phẩm UMIBIO · MST 0111190571</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT V — MỘT ĐÊM. BA KHOẢNH KHẮC. (REAL DRIVE MODEL PHOTOGRAPHY CINEMA)
+         ==================================================================== -->
+    <section class="editorial-band" id="khoanh-khac">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <div>
+            <span class="eyebrow">Trải nghiệm thực tế · Ảnh mẫu Malvador</span>
+            <h2 class="section-heading">Một đêm. <span>Ba khoảnh khắc.</span></h2>
+          </div>
+          <p class="section-lead">
+            Mỗi lần nhấn vòi xịt trước giờ hẹn 15 phút là một lần kích hoạt sắc thái nam tính rõ nét theo từng nhịp chuyển của buổi tối.
+          </p>
+        </div>
+
+        <div class="moments-stage">
+          <div class="moment-frame reveal">
+            <img class="moment-img active" src="anh/mau-mist-1.webp" alt="Trước giờ hẹn — xịt sương hương nước hoa nam Malvador" loading="lazy" draggable="false">
+            <img class="moment-img" src="anh/mau-mist-2.webp" alt="Lúc gặp nhau — hương trầm hương và hoa nhài Malvador" loading="lazy" draggable="false">
+            <img class="moment-img" src="anh/mau-chest.webp" alt="Cuối buổi hẹn — dấu ấn da thuộc và hổ phách Malvador" loading="lazy" draggable="false">
+            <div class="moment-badge">
+              <small id="moment-badge-time">00:15 · TRƯỚC GIỜ HẸN</small>
+              <strong id="moment-badge-title">Sắc sảo ngay từ giây đầu</strong>
+            </div>
+          </div>
+
+          <div class="moment-list reveal">
+            <button type="button" class="moment-item active" data-time="00:15 · TRƯỚC GIỜ HẸN" data-title="Sắc sảo ngay từ giây đầu">
+              <span class="moment-clock">00:15</span>
+              <div>
+                <h3>Trước giờ hẹn</h3>
+                <p>Xịt 1–2 lần cách da 10–15 cm ở sau tai và cổ tay, để khô tự nhiên. Cam bergamot bật lên tươi mát, tiêu hồng vừa đủ cay tạo khí chất gọn gàng ngay lúc bước ra cửa.</p>
+                <span class="moment-notes-line">Vỏ chanh · Cam Bergamot · Tiêu hồng</span>
+              </div>
+            </button>
+
+            <button type="button" class="moment-item" data-time="20:30 · LÚC GẶP NHAU" data-title="Ấm áp mỗi lần kéo ghế, nâng ly">
+              <span class="moment-clock">20:30</span>
+              <div>
+                <h3>Lúc gặp nhau</h3>
+                <p>Khi nhiệt độ cơ thể hòa quyện cùng lớp hương, hoa nhài và trầm hương bắt đầu lan nhẹ trong khoảng cách gần — không nồng gắt, chỉ đủ khiến đối phương muốn tiến lại sát hơn.</p>
+                <span class="moment-notes-line">Trầm hương · Nhũ hương · Hoa nhài</span>
+              </div>
+            </button>
+
+            <button type="button" class="moment-item" data-time="23:45 · CUỐI BUỔI HẸN" data-title="Dấu ấn vương lại trên cổ áo">
+              <span class="moment-clock">23:45</span>
+              <div>
+                <h3>Cuối buổi hẹn</h3>
+                <p>Vệt hương nơi cổ tay áo ngả sâu sang da thuộc, gỗ tuyết tùng và hổ phách ngọt ấm. Phức hợp SENSFEEL™ FOR HIM giữ lại dư vị bản lĩnh khó quên suốt đêm dài.</p>
+                <span class="moment-notes-line">Da thuộc · Hổ phách · SENSFEEL™ FOR HIM</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real Studio Lookbook Grid (Click to zoom) -->
+        <div class="lookbook-grid reveal">
+          <div class="lookbook-card" data-zoom="anh/mau-mist-1.webp" data-alt="Mẫu nam xịt nước hoa Malvador" data-label="Sương hương · 30 ml">
+            <img src="anh/mau-mist-1.webp" alt="Mẫu nam xịt nước hoa Malvador" loading="lazy" draggable="false">
+          </div>
+          <div class="lookbook-card" data-zoom="anh/mau-chest.webp" data-alt="Khí chất bản lĩnh chiến binh Malvador" data-label="Bản lĩnh · Đậm chất">
+            <img src="anh/mau-chest.webp" alt="Khí chất bản lĩnh chiến binh Malvador" loading="lazy" draggable="false">
+          </div>
+          <div class="lookbook-card" data-zoom="anh/mau-tank-dark.webp" data-alt="Chai vuông đen hổ phách Malvador trên tay" data-label="Thiết kế · Gọn mạnh">
+            <img src="anh/mau-tank-dark.webp" alt="Chai nước hoa Malvador trên tay" loading="lazy" draggable="false">
+          </div>
+          <div class="lookbook-card" data-zoom="anh/unbox-velvet.webp" data-alt="Hộp nhung đen dập bạc mũ giáp Malvador" data-label="Hộp quà · Khay nhung đen">
+            <img src="anh/unbox-velvet.webp" alt="Hộp nhung đen mũ giáp Malvador" loading="lazy" draggable="false">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT VI — 7 LÝ DO CHỌN MALVADOR (Architectural Hairline Grid)
+         ==================================================================== -->
+    <section class="editorial-band alt" id="ly-do">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <div>
+            <span class="eyebrow">Chuẩn mực mùi hương phái mạnh</span>
+            <h2 class="section-heading">7 lý do <span>chọn Malvador.</span></h2>
+          </div>
+          <p class="section-lead">
+            Mỗi chi tiết từ phức hợp nguyên liệu đến khay nhung đen dập bạc đều được chế tác cho người đàn ông hiện đại, điềm tĩnh và chủ động.
+          </p>
+        </div>
+
+        <div class="reasons-matrix reveal">
+          <article class="reason-cell featured-cell">
+            <div>
+              <span class="reason-num">Nº 01 · HOẠT CHẤT</span>
+              <h3>Phức hợp SENSFEEL™ FOR HIM</h3>
+              <p>Chiết xuất rễ Coleus Forskohlii &amp; lá trà Camellia Sinensis từ Provital (Tây Ban Nha), hỗ trợ sản sinh tín hiệu mùi tự nhiên tăng sức hút nam tính.</p>
+            </div>
+            <img src="anh/box-bottle-duo.webp" alt="Hộp và chai nước hoa nam Malvador" loading="lazy" draggable="false">
+          </article>
+
+          <article class="reason-cell">
+            <span class="reason-num">Nº 02 · MỞ ĐẦU</span>
+            <h3>Tươi sắc, không nồng gắt</h3>
+            <p>Cam bergamot, vỏ chanh và tiêu hồng cay nhẹ bật lên gọn gàng, sạch sẽ — dễ dùng ngay cả trong không gian kín.</p>
+          </article>
+
+          <article class="reason-cell">
+            <span class="reason-num">Nº 03 · CHIỀU SÂU</span>
+            <h3>Trầm hương &amp; Nhũ hương ấm</h3>
+            <p>Tầng giữa chuyển mượt sang gỗ trầm, hoắc hương và hoa nhài — càng đứng gần càng thấy rõ sức nặng nam tính.</p>
+          </article>
+
+          <article class="reason-cell">
+            <span class="reason-num">Nº 04 · DẤU HƯƠNG</span>
+            <h3>Polycitronellol giữ vệt bền</h3>
+            <p>Hạn chế tốc độ bay hương, để lại dấu ấn da thuộc, hổ phách và gỗ tuyết tùng vương lâu trên cổ tay áo.</p>
+          </article>
+
+          <article class="reason-cell">
+            <span class="reason-num">Nº 05 · CÔNG DỤNG</span>
+            <h3>Thơm sạch, tự tin suốt ngày</h3>
+            <p>Làm thơm cơ thể tự nhiên đồng thời giúp khử mùi hôi, ngăn ngừa các tác nhân gây mùi khó chịu khi vận động.</p>
+          </article>
+
+          <article class="reason-cell">
+            <span class="reason-num">Nº 06 · THIẾT KẾ</span>
+            <h3>Mũ giáp chiến binh 30 ml gọn</h3>
+            <p>Chai vuông thủy tinh đen – hổ phách nằm gọn trong túi tập, áo vest hay hành lý công tác; hộp kéo dập bạc sang trọng để làm quà.</p>
+          </article>
+
+          <article class="reason-cell">
+            <span class="reason-num">Nº 07 · PHÁP LÝ</span>
+            <h3>Nguồn gốc rõ ràng · UMIBIO</h3>
+            <p>Phiếu công bố mỹ phẩm số 1037/25/CBMP-HY do Sở Y tế Hưng Yên cấp, phân phối chính thức bởi Dược mỹ phẩm Umibio.</p>
+          </article>
+        </div>
+
+        <!-- Usage Ritual -->
+        <div class="ritual-bar reveal">
+          <div class="ritual-step">
+            <small>Bước 01 · Thời điểm</small>
+            <strong>Trước giờ hẹn 15 phút</strong>
+            <p>Giúp lớp hương đầu dịu xuống vừa vặn, sẵn sàng bung mở tầng trầm hương ngay khoảnh khắc gặp mặt.</p>
+          </div>
+          <div class="ritual-step">
+            <small>Bước 02 · Vị trí mạch đập</small>
+            <strong>Cổ, sau tai &amp; cổ tay</strong>
+            <p>Giữ chai cách da 10–15 cm, nhấn dứt khoát 1–2 lần tại điểm mạch đập để hương tỏa nhẹ mỗi khi xoay đầu.</p>
+          </div>
+          <div class="ritual-step">
+            <small>Bước 03 · Bí quyết giữ hương</small>
+            <strong>Để khô tự nhiên, không chà xát</strong>
+            <p>Không xoa hai cổ tay vào nhau để bảo toàn trọn vẹn cấu trúc 3 tầng hương và hoạt chất SENSFEEL™ FOR HIM.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT VII — CHỌN GÓI MALVADOR & ĐẶT HÀNG KÍN ĐÁO (GRAND FINALE)
+         ==================================================================== -->
+    <section class="editorial-band finale-band" id="dat-hang">
+      <div class="finale-watermark" aria-hidden="true">MALVADOR</div>
+
+      <div class="wrap" style="position:relative;z-index:2">
+        <div class="finale-showcase">
+          <div class="finale-visual reveal">
+            <img src="anh/box-duo-tilt.webp" alt="Bộ hộp nước hoa nam Malvador 30 ml dập bạc mũ giáp" loading="lazy" draggable="false">
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">Malvador · 30 ml mỗi chai</span>
+            <h2 class="section-heading">Một mùi hương. <span>Ba nơi luôn sẵn.</span></h2>
+            <p class="section-lead">
+              Mỗi chai trong bộ đều là Malvador 30 ml đồng nhất mùi hương đặc trưng: một chai trên kệ ở nhà, một chai trong túi tập và một chai sẵn sàng cho những chuyến công tác.
+            </p>
+            <div style="margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn-outline-lux" data-zoom="anh/unbox-card.webp" data-alt="Thẻ đặc quyền chiến binh Malvador">Xem thẻ Đặc Quyền Chiến Binh ↗</button>
+              <span style="font-size:12.5px;color:var(--ink-soft)">Miễn phí giao hàng toàn quốc · Đóng gói kín đáo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Official Packages -->
+        <div class="pkg-grid reveal" role="radiogroup" aria-label="Chọn gói nước hoa nam Malvador">
+          <button type="button" class="pkg-card" data-pkg="1">
+            <span class="pkg-kicker">Gói 01 · Hằng ngày</span>
+            <span class="pkg-name">01 Chai Malvador</span>
+            <span class="pkg-price">749.000đ</span>
+            <span class="pkg-save">30 ml · Giá niêm yết chính hãng</span>
+            <span class="pkg-meta">Hộp kéo đen dập bạc khay nhung · Freeship · Kiểm hàng khi nhận</span>
+          </button>
+
+          <button type="button" class="pkg-card" data-pkg="2">
+            <span class="pkg-kicker">Gói 02 · Ở nhà &amp; Túi tập</span>
+            <span class="pkg-name">Combo 2 Chai</span>
+            <span class="pkg-price">1.399.000đ</span>
+            <span class="pkg-save">Tiết kiệm 99.000đ so với mua lẻ</span>
+            <span class="pkg-meta">2 × 30 ml · Tiện mang đi tập, đi làm &amp; gặp đối tác · Freeship</span>
+          </button>
+
+          <button type="button" class="pkg-card selected" data-pkg="3">
+            <span class="pkg-tag">Khuyên dùng</span>
+            <span class="pkg-kicker">Gói 03 · Nhà · Tập · Công tác</span>
+            <span class="pkg-name">Combo 3 Chai</span>
+            <span class="pkg-price">1.999.000đ</span>
+            <span class="pkg-save">Tiết kiệm 248.000đ · Chỉ ~667.000đ / chai</span>
+            <span class="pkg-meta">3 × 30 ml · Lựa chọn tối ưu nhất · Freeship · Đổi trả 14 ngày</span>
+          </button>
+        </div>
+
+        <!-- Warrior Perks from Official Box Card -->
+        <div class="perks-strip reveal">
+          <div class="perk-chip">
+            <strong>Mua 3 — Tặng 1</strong>
+            Áp dụng từ đơn hàng thứ 2 khi mua combo 3 sản phẩm Malvador.
+          </div>
+          <div class="perk-chip">
+            <strong>Ưu đãi sinh nhật 30%</strong>
+            Dành riêng cho khách hàng chiến binh quay lại trong tháng sinh nhật.
+          </div>
+          <div class="perk-chip">
+            <strong>Đóng gói che tên kín đáo</strong>
+            Freeship toàn quốc, kiểm tra hộp &amp; số lượng trước khi thanh toán.
+          </div>
+          <div class="perk-chip">
+            <strong>Đổi trả trong 14 ngày</strong>
+            Hỗ trợ đổi trả nếu sản phẩm lỗi, hư hại vận chuyển hoặc giao thiếu.
+          </div>
+        </div>
+
+        <!-- Discreet Order Panel -->
+        <div class="order-panel reveal">
+          <div class="order-summary-box">
+            <span class="eyebrow">Đặt hàng trực tiếp từ UMIBIO</span>
+            <h3 class="section-heading" style="font-size:clamp(28px,3vw,40px);margin:8px 0">Nhận ưu đãi chiến binh</h3>
+            <p class="section-lead" style="font-size:13.5px">
+              Đặt trực tiếp qua Website, Fanpage hoặc Hotline để nhận mức giá tối ưu chính hãng, thanh toán khi nhận hàng (COD).
+            </p>
+            <div class="order-selected-line">
+              <div>
+                <small style="display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)">Gói đang chọn</small>
+                <strong id="order-sel-name">Combo 3 Chai Malvador (3×30 ml)</strong>
+              </div>
+              <span id="order-sel-price">1.999.000đ</span>
+            </div>
+            <p id="order-sel-meta" style="font-size:12.5px;color:var(--gold-bright)"></p>
+          </div>
+
+          <form class="order-form" id="malvador-order-form">
+            <div class="field">
+              <label for="f-ten">Họ và tên anh *</label>
+              <input id="f-ten" type="text" placeholder="Nguyễn Minh Quân" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-sdt">Số điện thoại *</label>
+              <input id="f-sdt" type="tel" placeholder="09xx xxx xxx" required autocomplete="tel">
+            </div>
+            <div class="field full">
+              <label for="f-diachi">Địa chỉ nhận hàng *</label>
+              <input id="f-diachi" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" required autocomplete="street-address">
+            </div>
+            <label class="check-discreet">
+              <input id="f-kindao" type="checkbox" checked>
+              <span>Đóng gói hộp kín, che tên sản phẩm trên phiếu giao hàng</span>
+            </label>
+            <div class="field full">
+              <button type="submit" class="btn-solid-lux" style="width:100%">Xác nhận đặt hàng · Freeship toàn quốc</button>
+            </div>
+            <div class="order-confirm" id="order-confirm" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT VIII — PHÁP LÝ MINH BẠCH (UMIBIO) & CÂU HỎI THƯỜNG GẶP
+         ==================================================================== -->
+    <section class="editorial-band" id="phap-ly">
+      <div class="wrap">
+        <div class="legal-faq-grid">
+          <div class="reveal">
+            <span class="eyebrow">Hồ sơ pháp lý chính thức</span>
+            <h2 class="section-heading">Minh bạch <span>từ UMIBIO.</span></h2>
+            <p class="section-lead">
+              Nước hoa nam Malvador 30 ml đã được cấp Phiếu công bố sản phẩm mỹ phẩm số <strong>1037/25/CBMP-HY</strong> tại Sở Y tế tỉnh Hưng Yên và Công văn số <strong>5678/SYT-NVD</strong> xác nhận Công ty TNHH Dược mỹ phẩm Umibio (MST <strong>0111190571</strong>) chịu trách nhiệm đưa sản phẩm ra thị trường.
+            </p>
+
+            <div class="cert-cards">
+              <button type="button" class="cert-card" data-zoom="anh/cbmp-1037.webp" data-alt="Phiếu công bố mỹ phẩm Malvador 1037/25/CBMP-HY">
+                <img src="anh/cbmp-1037.webp" alt="Phiếu công bố 1037/25/CBMP-HY" loading="lazy" draggable="false">
+                <div>
+                  <small>Sở Y tế Hưng Yên</small>
+                  <strong>CBMP 1037/25/CBMP-HY</strong>
+                </div>
+              </button>
+
+              <button type="button" class="cert-card" data-zoom="anh/cv-5678.webp" data-alt="Công văn 5678/SYT-NVD xác nhận Công ty TNHH Dược mỹ phẩm Umibio">
+                <img src="anh/cv-5678.webp" alt="Công văn 5678/SYT-NVD UMIBIO" loading="lazy" draggable="false">
+                <div>
+                  <small>Xác nhận chủ quản</small>
+                  <strong>Công văn 5678/SYT-NVD</strong>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">Giải đáp nhanh</span>
+            <h2 class="section-heading" style="font-size:clamp(30px,3.6vw,46px)">Câu hỏi thường gặp</h2>
+
+            <div class="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-q">
+                  <span>Malvador có công dụng chính là gì?</span>
+                  <i>+</i>
+                </button>
+                <div class="faq-a" style="max-height:220px">
+                  <p>Theo Phiếu công bố 1037/25/CBMP-HY: Malvador giúp làm thơm cơ thể, lưu giữ mùi hương tự nhiên quyến rũ, đồng thời giúp khử mùi hôi và ngăn ngừa các tác nhân gây mùi khó chịu.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q">
+                  <span>Combo 2 và Combo 3 có khác mùi hương nhau không?</span>
+                  <i>+</i>
+                </button>
+                <div class="faq-a">
+                  <p>Mỗi chai trong bộ đều là Malvador 30 ml cùng một mùi hương đặc trưng (tiêu hồng, trầm hương, da thuộc &amp; hổ phách). Combo 2 dành cho anh để một chai ở nhà, một chai trong túi tập; Combo 3 có thêm một chai sẵn trong vali công tác và tối ưu chi phí nhất.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q">
+                  <span>Bảng thành phần đầy đủ (INCI) gồm những gì?</span>
+                  <i>+</i>
+                </button>
+                <div class="faq-a">
+                  <p>Ethanol, Aqua, Fragrance, Propanediol (and) Coleus Forskohlii Root Extract (and) Camellia Sinensis Leaf Extract (SENSFEEL™ FOR HIM), Polycitronellol.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q">
+                  <span>Cách sử dụng và bảo quản Malvador đúng chuẩn?</span>
+                  <i>+</i>
+                </button>
+                <div class="faq-a">
+                  <p>Giữ chai cách da 10–15 cm, xịt 1–2 lần vào cổ, sau tai hoặc cổ tay trước giờ hẹn 15 phút và để khô tự nhiên. Không dùng nếu mẫn cảm với bất kỳ thành phần nào của sản phẩm. Đậy kín nắp và bảo quản nơi khô ráo, thoáng mát.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q">
+                  <span>Chính sách kiểm hàng và đổi trả ra sao?</span>
+                  <i>+</i>
+                </button>
+                <div class="faq-a">
+                  <p>Anh được kiểm tra tình trạng hộp bên ngoài và số lượng khi nhận. Nếu sản phẩm lỗi, hư hại trong quá trình vận chuyển, giao sai hoặc thiếu, Malvador hỗ trợ đổi trả trong vòng 14 ngày kể từ khi nhận hàng (vui lòng giữ hộp, tem và mã đơn).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official UMIBIO Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="anh/logo-full-gold.webp" alt="MALVADOR — Thức tỉnh bản lĩnh chiến binh" loading="lazy" draggable="false">
+          <p>
+            <strong>CÔNG TY TNHH DƯỢC MỸ PHẨM UMIBIO</strong><br>
+            Mã số thuế (MST): <strong>0111190571</strong><br>
+            Địa chỉ: Biệt thự 8, Lô 1, Khu nhà ở Nam Thắng, Phường Đại Mỗ, Thành phố Hà Nội, Việt Nam.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Khám phá Malvador</h4>
+          <ul>
+            <li><a href="#hero">Bản lĩnh chiến binh</a></li>
+            <li><a href="#tang-huong">Công thức 3 tầng hương</a></li>
+            <li><a href="#sensfeel">Hoạt chất SENSFEEL™ FOR HIM</a></li>
+            <li><a href="#khoanh-khac">Một đêm · Ba khoảnh khắc</a></li>
+            <li><a href="#dat-hang">Chọn gói &amp; Đặt hàng kín đáo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kênh chính thức</h4>
+          <ul>
+            <li>Hotline UMIBIO: <a href="tel:0886086515"><strong>0886 086 515</strong></a></li>
+            <li>CSKH Malvador: <a href="tel:0936190637"><strong>0936 190 637</strong></a></li>
+            <li>Email: <a href="mailto:info@umibio.com.vn">info@umibio.com.vn</a></li>
+            <li>Fanpage: <a href="https://facebook.com/malvadorvietnam" target="_blank" rel="noopener">Malvador Việt Nam</a></li>
+            <li>TikTok: <a href="https://www.tiktok.com/@malvador_vietnam" target="_blank" rel="noopener">@malvador_vietnam</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MALVADOR · Thuộc CÔNG TY TNHH DƯỢC MỸ PHẨM UMIBIO (MST: 0111190571).</span>
+        <span>Phiếu công bố mỹ phẩm số 1037/25/CBMP-HY · Đổi trả trong 14 ngày</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Order Bar -->
+  <div class="mobile-sticky-cta" id="mobile-sticky-cta">
+    <div class="mobile-sticky-info">
+      <small id="sticky-pkg">Combo 3 · Tiết kiệm 248K</small>
+      <strong id="sticky-price">1.999.000đ</strong>
+    </div>
+    <a href="#dat-hang" class="btn-solid-lux">Đặt ngay · Freeship</a>
+  </div>
+
+  <!-- Scent Burst Toast -->
+  <div class="scent-toast" id="scent-toast" role="status" aria-live="polite"></div>
+
+  <!-- Full-Res Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
+    <img id="lightbox-img" src="anh/bottle-capped.webp" alt="">
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
