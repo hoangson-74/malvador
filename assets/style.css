@@ -1,20 +1,18 @@
 /* ==========================================================================
-   MALVADOR v5 — APPLE / DIOR CONTINUOUS PHOTOREALISTIC CINEMA SEQUENCE
-   Pure Obsidian #000000 + Brushed Platinum + Molten Amber + Alabaster White
-   Zero fake 3D blocks · Zero video lag · 100% Real Glass Bottle & Real Model
+   MALVADOR v6 — FRAMELESS EDITORIAL CINEMA (Inspired by @webloved VERRELLE)
+   Zero boxes · Zero frozen sticky text · Wide protected bottle sanctuary
+   Dynamic magnetic repulsion pushes typography away from the crystal bottle
    ========================================================================== */
 
 :root {
   --void: #000000;
-  --void-panel: #060608;
-  --void-2: #0c0c10;
   --ink: #f5f3ef;
-  --silver: #b4b2ad;
-  --muted: #6f6d6a;
+  --silver: #b2b0ab;
+  --muted: #6e6c68;
   --amber: #d9822b;
   --champagne: #e6c696;
-  --line: rgba(255, 255, 255, 0.11);
-  --line-strong: rgba(255, 255, 255, 0.24);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.22);
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-display: 'Cinzel', Georgia, serif;
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -49,11 +47,16 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
 .wrap {
-  width: min(1320px, calc(100% - 64px));
+  width: min(1320px, calc(100% - 72px));
+  margin-inline: auto;
+}
+/* Full-bleed edge-anchored editorial rails so center bottle sanctuary stays 100% unobstructed! */
+.rail-wrap {
+  width: min(1440px, calc(100% - 88px));
   margin-inline: auto;
 }
 @media (max-width: 768px) {
-  .wrap { width: calc(100% - 36px); }
+  .wrap, .rail-wrap { width: calc(100% - 36px); }
 }
 
 /* Scroll Progress Hairline */
@@ -61,7 +64,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   position: fixed;
   top: 0; left: 0;
   height: 1.5px; width: 0%;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), var(--champagne), var(--amber));
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), var(--champagne), var(--amber));
   z-index: 2000;
   pointer-events: none;
 }
@@ -89,7 +92,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 /* ==========================================================================
-   SINGLE CONTINUOUS PHOTOREALISTIC CINEMA STAGE (Fixed behind Acts I -> IV)
+   SINGLE CONTINUOUS PHOTOREALISTIC STAGE (Acts I -> IV)
    ========================================================================== */
 .cinema-stage {
   position: fixed;
@@ -101,28 +104,27 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   will-change: opacity;
 }
 
-/* Subtle Diagonal Platinum Studio Spotlight + Top Navbar Vignette */
 .cinema-beam {
   position: absolute;
   inset: -15%;
   z-index: 1;
   background:
-    radial-gradient(ellipse 36% 72% at 24% 12%, rgba(255, 250, 242, 0.085) 0%, rgba(255, 246, 232, 0.025) 45%, transparent 74%),
-    radial-gradient(ellipse 42% 48% at 50% 52%, rgba(217, 130, 43, 0.06) 0%, transparent 66%);
+    radial-gradient(ellipse 34% 72% at 24% 12%, rgba(255, 250, 242, 0.08) 0%, rgba(255, 246, 232, 0.022) 45%, transparent 74%),
+    radial-gradient(ellipse 38% 44% at 50% 52%, rgba(217, 130, 43, 0.055) 0%, transparent 66%);
   transform: rotate(-18deg);
   opacity: 1;
-  will-change: opacity, transform;
+  will-change: opacity;
 }
+/* Seamless top & bottom pure-black feather */
 .cinema-stage::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 6;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.0) 15%, rgba(0, 0, 0, 0.0) 84%, rgba(0, 0, 0, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.0) 14%, rgba(0, 0, 0, 0.0) 86%, rgba(0, 0, 0, 0.72) 100%);
 }
 
-/* Real 96-Frame 1600x900 Bottle Sequence Canvas */
 .seq-wrap {
   position: absolute;
   inset: 0;
@@ -139,7 +141,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   display: block;
 }
 
-/* Colossal Chiseled Chrome MALVADOR (Masked cleanly behind bottle torso -> ZERO bleed!) */
+/* Colossal Chrome Wordmark — center masked cleanly behind the crystal bottle */
 .chrome-backdrop {
   position: absolute;
   inset: 0;
@@ -162,115 +164,68 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   padding-left: 0.14em;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(198, 195, 190, 0.20) 45%,
-    rgba(72, 70, 68, 0.10) 56%,
-    rgba(235, 232, 226, 0.28) 100%
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(198, 195, 190, 0.18) 45%,
+    rgba(72, 70, 68, 0.08) 56%,
+    rgba(235, 232, 226, 0.26) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Ultra-Refined Hairline Champagne Glass Showcase (Act IV — sleek museum optical vault!) */
-.glass-vault {
+/* Frameless Soft Optical Aura in Act IV (Replaces boxy cylinder border!) */
+.amber-aura {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(270px, 24.5vw, 370px);
-  height: clamp(390px, 56vh, 520px);
-  transform: translate(-50%, -50%) scale(0.95);
+  width: clamp(360px, 34vw, 520px);
+  height: clamp(460px, 66vh, 620px);
+  transform: translate(-50%, -50%);
   z-index: 4;
   opacity: 0;
   pointer-events: none;
-  will-change: opacity, transform;
-}
-.vault-body {
-  position: absolute;
-  inset: 16px 0;
-  border-left: 1px solid rgba(235, 206, 162, 0.34);
-  border-right: 1px solid rgba(235, 206, 162, 0.34);
   background:
-    linear-gradient(
-      90deg,
-      rgba(255, 244, 224, 0.085) 0%,
-      rgba(255, 244, 224, 0.015) 14%,
-      rgba(255, 255, 255, 0.0) 50%,
-      rgba(255, 244, 224, 0.015) 86%,
-      rgba(255, 244, 224, 0.085) 100%
-    );
-}
-.vault-body::before,
-.vault-body::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, rgba(255, 245, 228, 0.28), rgba(255, 245, 228, 0.05) 55%, rgba(255, 245, 228, 0.26));
-}
-.vault-body::before { left: 13%; }
-.vault-body::after { right: 13%; }
-
-.vault-rim {
-  position: absolute;
-  left: 0; right: 0;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(242, 218, 180, 0.48);
-  box-shadow: 0 0 18px rgba(217, 130, 43, 0.16), inset 0 0 10px rgba(255, 246, 232, 0.08);
-}
-.vault-rim-top {
-  top: 0;
-  background: radial-gradient(ellipse at center, rgba(255, 248, 236, 0.06), transparent 72%);
-}
-.vault-rim-bot {
-  bottom: 0;
-  border-color: rgba(242, 218, 180, 0.54);
-  background: radial-gradient(ellipse at center, rgba(217, 130, 43, 0.14), transparent 72%);
+    radial-gradient(ellipse 46% 52% at 50% 50%, rgba(255, 226, 178, 0.09) 0%, rgba(217, 130, 43, 0.045) 42%, transparent 74%),
+    radial-gradient(ellipse 30% 10% at 50% 84%, rgba(217, 130, 43, 0.22) 0%, transparent 70%);
+  will-change: opacity;
 }
 
-.mobile-stage-scrim { display: none; }
-
-/* Floating Interactive Spray Trigger */
-.spray-pill {
+/* Frameless Floating Spray Trigger (ZERO rectangle border box!) */
+.spray-trigger {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 26px;
   transform: translateX(calc(-50% + var(--pill-x, 0px)));
   z-index: 600;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(5, 5, 8, 0.72);
-  backdrop-filter: blur(14px);
+  padding: 6px 4px;
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--ink);
-  transition: opacity 0.4s ease, border-color 0.3s ease, background 0.3s ease, transform 0.35s var(--ease);
+  color: rgba(245, 243, 239, 0.82);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  transition: opacity 0.45s ease, color 0.3s ease, transform 0.35s var(--ease);
 }
-.spray-pill:hover {
-  border-color: var(--amber);
-  background: rgba(12, 10, 8, 0.9);
-}
-.spray-pill.hidden { opacity: 0; pointer-events: none; }
+.spray-trigger:hover { color: #ffffff; }
+.spray-trigger.hidden { opacity: 0; pointer-events: none; }
 .spray-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--amber);
-  box-shadow: 0 0 10px var(--amber);
+  box-shadow: 0 0 12px var(--amber);
   animation: pulseDot 2s ease-in-out infinite;
 }
 @keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 0.78; }
-  50% { transform: scale(1.42); opacity: 1; }
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.48); opacity: 1; }
 }
 
 /* ==========================================================================
-   HEADER & MOBILE DRAWER
+   FRAMELESS MINIMAL HEADER & MOBILE DRAWER
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -280,31 +235,36 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(20px, 4vw, 56px);
-  transition: background 0.4s ease, border-color 0.4s ease;
-  border-bottom: 1px solid transparent;
+  padding: 0 clamp(22px, 4vw, 56px);
 }
-.site-header.scrolled {
-  background: rgba(0, 0, 0, 0.84);
-  backdrop-filter: blur(16px);
-  border-bottom-color: var(--line);
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: calc(var(--hdr-h) + 46px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #000000 0%, #000000 56%, rgba(0, 0, 0, 0.82) 72%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
+.site-header.scrolled::before { opacity: 1; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
-.brand img { width: 23px; height: auto; }
+.brand img { width: 22px; height: auto; }
 .brand strong {
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.32em;
   color: var(--ink);
 }
-.nav { display: flex; align-items: center; gap: 34px; }
+.nav { display: flex; align-items: center; gap: 36px; }
 .nav a {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--silver);
+  color: rgba(245, 243, 239, 0.56);
   padding: 6px 0;
   position: relative;
   transition: color 0.3s ease;
@@ -323,20 +283,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .nav a.active::after { transform: scaleX(1); }
 
 .header-right { display: flex; align-items: center; gap: 14px; }
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 22px;
-  border: 1px solid var(--line-strong);
+.nav-cta {
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--ink);
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(245, 243, 239, 0.36);
+  transition: border-color 0.3s ease, color 0.3s ease;
 }
-.btn-outline:hover { background: var(--ink); color: var(--void); border-color: var(--ink); }
+.nav-cta:hover { border-color: var(--amber); color: #ffffff; }
 
 .btn-alabaster {
   display: inline-flex;
@@ -359,11 +316,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   gap: 8px;
   font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--silver);
   padding-bottom: 5px;
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 .btn-ghost-link:hover { color: var(--ink); border-color: var(--amber); }
@@ -398,95 +355,79 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   font-family: var(--font-serif);
   font-size: 28px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
 
 /* ==========================================================================
-   CONTINUOUS TRANSPARENT SCROLL RUNWAYS OVER THE SINGLE CINEMA STAGE
+   NATURAL FLUID SCROLL CHAPTERS (Zero sticky/fixed text traps!)
+   Wide protected bottle sanctuary in center + dynamic lateral repulsion!
    ========================================================================== */
 main { position: relative; z-index: 10; }
 
-.act {
+.chapter {
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: calc(var(--hdr-h) + 32px) 0 76px;
 }
 
-/* Pinned Sticky Runways for Deliberate, Zero-Lag Scroll Scrubbing */
-.act-runway { position: relative; }
-.runway-scent { height: 225vh; }
-.runway-sensfeel { height: 145vh; }
-.runway-chamber { height: 135vh; }
-
-.act-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: calc(var(--hdr-h) + 24px) 0 72px;
+.push-left,
+.push-right {
+  will-change: transform;
+  transform: translate3d(var(--push-x, 0px), 0, 0);
 }
 
 .display-h1 {
   font-family: var(--font-serif);
-  font-size: clamp(46px, 5.7vw, 84px);
+  font-size: clamp(44px, 5.2vw, 76px);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.03;
   letter-spacing: -0.02em;
   color: var(--ink);
-  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.92);
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.95);
 }
 .display-h2 {
   font-family: var(--font-serif);
-  font-size: clamp(34px, 4vw, 58px);
+  font-size: clamp(32px, 3.6vw, 52px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.09;
   letter-spacing: -0.02em;
   color: var(--ink);
-  text-shadow: 0 10px 32px rgba(0, 0, 0, 0.92);
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.95);
 }
 
-/* ACT I — HERO (100% Above The Fold at 1440x900!) */
-.act-hero {
+/* ACT I — HERO (100% Above Fold · Bottle Dead-Center Untouched!) */
+.chapter-hero {
   min-height: 100vh;
   align-items: flex-end;
-  padding-bottom: clamp(44px, 6.2vh, 72px);
+  padding: calc(var(--hdr-h) + 24px) 0 clamp(44px, 6.2vh, 70px);
 }
-.hero-layout {
+.hero-rails {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.85fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 340px) minmax(420px, 1fr) minmax(0, 355px);
   align-items: end;
-  gap: 28px;
-}
-.hero-meta-row {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  display: flex;
   gap: 24px;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--silver);
-  max-width: 340px;
 }
-.hero-right {
+.hero-meta {
+  margin-top: 22px;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.56);
+}
+.rail-right {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 22px;
   margin-left: auto;
-  max-width: 390px;
+  width: 100%;
 }
 .hero-lead {
-  font-size: 14.5px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.82;
   color: var(--silver);
   font-weight: 300;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.96);
 }
 .hero-lead strong { color: var(--ink); font-weight: 500; }
 .hero-cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
@@ -506,195 +447,190 @@ main { position: relative; z-index: 10; }
 }
 .scroll-cue i {
   width: 1px; height: 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent);
 }
 
-/* ACT II — MỞ NẮP · PHUN SƯƠNG · BA TẦNG HƯƠNG */
-.scent-layout {
+/* ACT II — TẦNG HƯƠNG (100% Natural Fluid Scroll — Far-Right Rail!) */
+.chapter-scent {
+  min-height: 185vh;
+  align-items: stretch;
+  padding: 24vh 0 22vh;
+}
+.scent-rails {
   display: grid;
-  grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(32px, 5vw, 76px);
-  align-items: center;
+  grid-template-columns: minmax(520px, 1fr) minmax(0, 410px);
+  gap: 48px;
+  align-items: start;
 }
-.scent-rows {
-  margin-top: 32px;
-  border-top: 1px solid var(--line);
+.scent-stream {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 11vh, 118px);
 }
-.scent-row {
+.scent-sub {
+  margin-top: 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+/* Completely FRAMELESS scent tier items — float organically in space! */
+.scent-item {
+  display: block;
   width: 100%;
-  display: grid;
-  grid-template-columns: 164px 1fr;
-  gap: 22px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
   text-align: left;
-  align-items: baseline;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 85%);
-  transition: border-color 0.35s ease, padding-left 0.35s var(--ease), background 0.35s ease;
+  padding: 6px 0;
+  opacity: 0.44;
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
-.scent-row:hover, .scent-row.active {
-  border-bottom-color: var(--amber);
-  padding-left: 10px;
-  background: linear-gradient(90deg, rgba(217, 130, 43, 0.08), transparent 85%);
+.scent-item:hover,
+.scent-item.active {
+  opacity: 1;
 }
-.scent-num {
+.scent-index {
   display: block;
   font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  letter-spacing: 0.28em;
   color: var(--amber);
-  margin-bottom: 4px;
+  margin-bottom: 10px;
 }
-.scent-head strong {
-  display: block;
+.scent-item h3 {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: clamp(28px, 2.8vw, 38px);
   font-weight: 400;
   color: var(--ink);
   line-height: 1.1;
+  margin-bottom: 12px;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.96);
 }
-.scent-head small {
-  display: block;
-  margin-top: 4px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.scent-notes {
+.scent-item p {
   font-size: 15px;
-  line-height: 1.78;
-  color: var(--ink);
-  font-weight: 300;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
-}
-
-/* ACT III — SENSFEEL™ FOR HIM */
-.act-sensfeel {
-  align-items: flex-end;
-  padding-bottom: clamp(72px, 9.5vh, 114px);
-}
-.sens-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.72fr) minmax(0, 0.85fr);
-  gap: 32px;
-  align-items: end;
-}
-.sens-copy {
-  margin-top: 18px;
-  max-width: 430px;
-  font-size: 14.5px;
-  line-height: 1.82;
+  line-height: 1.85;
   color: var(--silver);
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+  font-weight: 300;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.96);
 }
-.sens-copy strong { color: var(--ink); font-weight: 500; }
-.sens-right { text-align: right; margin-left: auto; max-width: 340px; }
+.scent-item.active p { color: var(--ink); }
+
+/* ACT III & IV — OUTER LEFT & RIGHT RAILS WITH HUGE PROTECTED CENTER BOTTLE SANCTUARY! */
+.chapter-sensfeel {
+  min-height: 118vh;
+  padding: 16vh 0;
+}
+.chapter-armor {
+  min-height: 118vh;
+  padding: 16vh 0 22vh;
+}
+.split-rails {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(440px, 1fr) minmax(0, 315px);
+  gap: 28px;
+  align-items: center;
+}
+.editorial-copy {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.86;
+  color: var(--silver);
+  font-weight: 300;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.96);
+}
+.editorial-copy strong { color: var(--ink); font-weight: 500; }
+
+.sens-right { align-items: flex-end; text-align: right; }
+.right-copy { text-align: right; }
 .monumental-vol {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(54px, 6.2vw, 94px);
+  font-size: clamp(54px, 5.8vw, 88px);
   font-weight: 400;
   line-height: 0.92;
   color: var(--ink);
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
-}
-.sens-usage {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--silver);
-  line-height: 1.7;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.92);
 }
 
-/* ACT IV — LỚP GIÁP HỔ PHÁCH */
-.chamber-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 28px;
-}
+.armor-right { align-items: flex-end; text-align: right; }
 .chamber-word {
   font-family: var(--font-serif);
-  font-size: clamp(46px, 6vw, 88px);
+  font-size: clamp(44px, 5.2vw, 76px);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.025em;
   color: var(--ink);
-  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.92);
+  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.95);
 }
 .chamber-word.right { text-align: right; }
-.chamber-copy {
-  margin-top: 22px;
-  max-width: 340px;
-  font-size: 14px;
-  line-height: 1.82;
-  color: var(--silver);
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
-}
-.dossier-list {
-  margin-top: 26px;
+
+/* Frameless Legal Dossier (Zero divider box lines!) */
+.dossier-clean {
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 22px;
   text-align: right;
 }
-.dossier-list div { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.dossier-list dt {
+.dossier-clean dt {
   font-size: 9.5px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
-.dossier-list dd { font-family: var(--font-serif); font-size: 20px; color: var(--ink); }
+.dossier-clean dd { font-family: var(--font-serif); font-size: 20px; color: var(--ink); }
 .mono-num { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
 .doc-link {
-  border-bottom: 1px solid rgba(245, 243, 239, 0.35);
+  border-bottom: 1px solid rgba(245, 243, 239, 0.26);
   padding-bottom: 2px;
   transition: border-color 0.3s ease;
 }
 .doc-link:hover { border-color: var(--amber); }
 
 /* ==========================================================================
-   SOLID LOWER EDITORIAL CHAPTERS (100% Real Drive Model + Boutique)
+   FRAMELESS LOWER CHAPTERS (Seamless Pure #000000 — Zero section boxes!)
    ========================================================================== */
-.solid-section {
+.editorial-chapter {
   position: relative;
   z-index: 30;
-  background: var(--void-panel);
-  padding: clamp(88px, 11vw, 148px) 0;
-  border-top: 1px solid var(--line);
+  background: var(--void);
+  padding: clamp(92px, 12vw, 156px) 0;
 }
+.lookbook-section::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: -120px;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000000);
+  pointer-events: none;
+}
+
 .section-header-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: 28px;
   align-items: end;
-  margin-bottom: 48px;
+  margin-bottom: 54px;
 }
 .section-aside {
   font-size: 14.5px;
-  line-height: 1.82;
+  line-height: 1.84;
   color: var(--silver);
+  font-weight: 300;
   max-width: 440px;
   margin-left: auto;
 }
 
-/* Asymmetric GQ Noir Lookbook Grid */
+/* Borderless GQ Noir Editorial Photography Grid */
 .noir-grid {
   display: grid;
   grid-template-columns: 1.12fr 0.94fr 0.94fr;
-  grid-template-rows: 340px 340px;
-  gap: 14px;
+  grid-template-rows: 348px 348px;
+  gap: 18px;
 }
 .noir-tile {
   position: relative;
   overflow: hidden;
-  background: #020203;
-  border: 1px solid var(--line);
+  background: #000000;
   padding: 0;
 }
 .noir-tile.tall { grid-row: span 2; }
@@ -703,15 +639,15 @@ main { position: relative; z-index: 10; }
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  transition: transform 0.9s var(--ease);
+  transition: transform 0.95s var(--ease);
 }
 .noir-tile:hover img { transform: scale(1.045); }
 
-/* ACT VI — BOUTIQUE ACQUISITION */
+/* ACT VI — FRAMELESS BOUTIQUE ACQUISITION */
 .boutique-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(44px, 6.5vw, 108px);
   align-items: start;
 }
 .boutique-stage {
@@ -720,9 +656,8 @@ main { position: relative; z-index: 10; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse 68% 60% at 50% 56%, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0) 74%);
-  border: 1px solid var(--line);
-  padding: 24px;
+  background: radial-gradient(ellipse 62% 54% at 50% 58%, rgba(255, 240, 214, 0.05), rgba(0, 0, 0, 0) 74%);
+  padding: 18px;
 }
 .boutique-stage img {
   max-height: 100%;
@@ -732,7 +667,7 @@ main { position: relative; z-index: 10; }
 }
 .boutique-stage img.swap { opacity: 0; transform: scale(0.96); }
 
-.tier-list { margin-top: 24px; border-top: 1px solid var(--line); }
+.tier-list { margin-top: 20px; }
 .tier-row {
   width: 100%;
   display: flex;
@@ -742,10 +677,11 @@ main { position: relative; z-index: 10; }
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
-  transition: border-color 0.3s ease, padding-left 0.3s var(--ease);
+  opacity: 0.56;
+  transition: opacity 0.3s ease, border-color 0.3s ease, padding-left 0.35s var(--ease);
 }
-.tier-row:hover { padding-left: 8px; }
-.tier-row.selected { border-bottom-color: var(--ink); padding-left: 10px; }
+.tier-row:hover { opacity: 0.9; padding-left: 8px; }
+.tier-row.selected { opacity: 1; border-bottom-color: rgba(245, 243, 239, 0.55); padding-left: 10px; }
 .tier-info strong {
   display: block;
   font-family: var(--font-serif);
@@ -767,22 +703,22 @@ main { position: relative; z-index: 10; }
   white-space: nowrap;
 }
 
-.boutique-form { padding-top: 10px; }
-.form-head { margin-bottom: 30px; }
+.boutique-form { padding-top: 12px; }
+.form-head { margin-bottom: 34px; }
 .form-head h3 {
   font-family: var(--font-serif);
   font-size: 30px;
   font-weight: 400;
   color: var(--ink);
 }
-.form-head p { margin-top: 8px; font-size: 13.5px; color: var(--silver); }
-.field { margin-bottom: 24px; }
+.form-head p { margin-top: 8px; font-size: 13.5px; color: var(--silver); font-weight: 300; }
+.field { margin-bottom: 26px; }
 .field label {
   display: block;
   font-size: 10px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--silver);
+  color: var(--muted);
   margin-bottom: 8px;
 }
 .field input {
@@ -798,16 +734,15 @@ main { position: relative; z-index: 10; }
   transition: border-color 0.3s ease;
 }
 .field input:focus { border-bottom-color: var(--ink); }
-.field input::placeholder { color: rgba(255, 255, 255, 0.25); }
+.field input::placeholder { color: rgba(255, 255, 255, 0.22); }
 
 .order-summary-line {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 14px;
-  padding: 18px 0 24px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 24px;
+  padding: 18px 0 26px;
+  margin-bottom: 16px;
 }
 .order-summary-line span { font-size: 13.5px; color: var(--silver); }
 .order-summary-line strong {
@@ -819,12 +754,11 @@ main { position: relative; z-index: 10; }
 .btn-submit { width: 100%; }
 .order-confirm {
   display: none;
-  margin-top: 20px;
-  padding: 18px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: var(--void-2);
+  margin-top: 22px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(217, 130, 43, 0.45);
   font-size: 13.5px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--ink);
 }
 .order-confirm.show { display: block; }
@@ -834,8 +768,7 @@ main { position: relative; z-index: 10; }
   position: relative;
   z-index: 30;
   background: var(--void);
-  border-top: 1px solid var(--line);
-  padding: 58px 0 38px;
+  padding: 64px 0 42px;
 }
 .foot-top {
   display: flex;
@@ -847,7 +780,7 @@ main { position: relative; z-index: 10; }
   border-bottom: 1px solid var(--line);
 }
 .foot-brand { display: flex; align-items: flex-start; gap: 22px; flex-wrap: wrap; }
-.foot-brand img { width: 66px; height: auto; }
+.foot-brand img { width: 64px; height: auto; }
 .foot-company {
   display: flex;
   flex-direction: column;
@@ -905,22 +838,27 @@ main { position: relative; z-index: 10; }
 .mb-sticky { display: none; }
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
 }
 .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* ==========================================================================
-   RESPONSIVE — TABLET & MOBILE 375px
+   RESPONSIVE — TABLET & MOBILE 375px (Zero Text-Over-Bottle Collision!)
    ========================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .nav { display: none; }
   .menu-btn { display: inline-flex; }
-  .hero-layout, .scent-layout, .sens-layout, .chamber-layout, .section-header-split, .boutique-grid {
+  .hero-rails, .scent-rails, .split-rails, .section-header-split, .boutique-grid {
     grid-template-columns: 1fr;
   }
-  .hero-right, .sens-right, .section-aside { margin-left: 0; text-align: left; max-width: 100%; }
-  .chamber-word.right, .dossier-list { text-align: left; }
+  .rail-right, .sens-right, .armor-right, .section-aside {
+    margin-left: 0;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+  }
+  .chamber-word.right, .dossier-clean, .right-copy { text-align: left; }
   .noir-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .noir-tile { aspect-ratio: 4 / 5; }
   .noir-tile.tall { grid-row: auto; }
@@ -928,24 +866,8 @@ main { position: relative; z-index: 10; }
 
 @media (max-width: 768px) {
   :root { --hdr-h: 62px; }
-  .site-header .btn-outline, .scroll-cue { display: none; }
+  .nav-cta, .scroll-cue { display: none; }
 
-  /* Mobile: Keep real cinema bottle cleanly in top 44%, crisp obsidian scrim below for zero overlap! */
-  .mobile-stage-scrim {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.28) 0%,
-      rgba(0, 0, 0, 0.0) 12%,
-      rgba(0, 0, 0, 0.0) 40%,
-      rgba(0, 0, 0, 0.78) 50%,
-      rgba(0, 0, 0, 0.96) 62%,
-      #000000 100%
-    );
-  }
   .chrome-backdrop {
     align-items: flex-start;
     padding-top: 21vh;
@@ -954,81 +876,68 @@ main { position: relative; z-index: 10; }
   }
   .chrome-backdrop span { font-size: 16vw; }
 
-  .glass-vault {
-    top: 27%;
-    width: 186px;
-    height: 224px;
-  }
+  .amber-aura { top: 27%; width: 260px; height: 280px; }
 
-  .act-runway { height: auto; }
-  .act-sticky {
-    position: relative;
-    height: auto;
-    min-height: 100svh;
-    padding: calc(var(--hdr-h) + 12px) 0 92px;
-    align-items: flex-start;
-  }
-
-  .act-hero {
+  .chapter { align-items: flex-start; min-height: auto; padding: 0; }
+  .chapter-hero {
     min-height: 100svh;
     text-align: center;
-    align-items: flex-start;
-    padding: calc(var(--hdr-h) + 10px) 0 84px;
+    padding: calc(var(--hdr-h) + 10px) 0 88px;
   }
-  .hero-layout { gap: 14px; }
-  .hero-spacer { order: 1; min-height: 41svh; }
-  .hero-left { order: 2; }
-  .hero-right { order: 3; align-items: center; text-align: center; gap: 14px; }
-  .hero-lead { font-size: 13.5px; line-height: 1.62; }
-  .hero-meta-row { justify-content: center; margin: 10px auto 0; padding-top: 10px; }
-  .hero-cta-row { justify-content: center; gap: 12px 18px; }
+  .hero-rails { gap: 14px; }
+  .chapter-hero .bottle-sanctuary { order: 1; min-height: 41svh; }
+  .chapter-hero .rail-left { order: 2; }
+  .chapter-hero .rail-right { order: 3; align-items: center; text-align: center; gap: 14px; }
+  .hero-meta { margin-top: 10px; }
+  .hero-lead { font-size: 13.5px; line-height: 1.65; }
+  .hero-cta-row { justify-content: center; gap: 14px 20px; }
+
   .display-h1 { font-size: clamp(34px, 9.6vw, 44px); }
   .display-h2 { font-size: clamp(28px, 8vw, 38px); }
+  .chamber-word { font-size: clamp(34px, 9.5vw, 44px); }
 
-  .scent-bottle-zone { min-height: 44svh; }
-  .scent-ledger,
-  .sens-left,
-  .sens-right,
-  .chamber-left,
-  .chamber-right {
+  /* Mobile chapters: Clean transparent bottle viewing window above smooth #000000 curtain -> ZERO text over bottle! */
+  .scent-sanctuary,
+  .chapter-sensfeel .bottle-sanctuary,
+  .chapter-armor .bottle-sanctuary {
+    order: 1;
+    min-height: 46svh;
+  }
+  .scent-stream,
+  .chapter-sensfeel .rail-left,
+  .chapter-sensfeel .rail-right,
+  .chapter-armor .rail-left,
+  .chapter-armor .rail-right {
     position: relative;
-    z-index: 6;
+    z-index: 8;
     background: #000000;
     margin-inline: -18px;
-    padding: 20px 18px 8px;
+    padding: 22px 18px 24px;
   }
-  .scent-ledger::before,
-  .sens-left::before,
-  .chamber-left::before {
+  .scent-stream::before,
+  .chapter-sensfeel .rail-left::before,
+  .chapter-armor .rail-left::before {
     content: '';
     position: absolute;
     left: 0; right: 0;
-    top: -44px;
-    height: 44px;
+    top: -54px;
+    height: 54px;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000000);
     pointer-events: none;
   }
-  .scent-row { grid-template-columns: 1fr; gap: 5px; padding: 15px 0; background: none; }
-  .sens-layout { gap: 0; }
-  .sens-spacer { order: 1; min-height: 44svh; }
-  .sens-left { order: 2; }
-  .sens-right { order: 3; padding-top: 12px; }
+  .scent-stream { order: 2; gap: 34px; padding-bottom: 54px; }
+  .scent-item { opacity: 1; }
+  .chapter-sensfeel .rail-left { order: 2; padding-bottom: 8px; }
+  .chapter-sensfeel .rail-right { order: 3; padding-top: 8px; padding-bottom: 54px; }
+  .chapter-armor .rail-left { order: 2; padding-bottom: 8px; }
+  .chapter-armor .rail-right { order: 3; padding-top: 8px; padding-bottom: 54px; }
 
-  .chamber-layout { gap: 0; }
-  .chamber-spacer { min-height: 44svh; order: 1; }
-  .chamber-left { order: 2; }
-  .chamber-right { order: 3; padding-top: 10px; }
-  .chamber-word { font-size: clamp(34px, 9.5vw, 44px); }
-  .chamber-copy { margin-top: 8px; font-size: 13px; line-height: 1.65; }
-
-  /* Mobile spray trigger tucked cleanly top-right of bottle zone -> ZERO text overlap! */
-  .spray-pill {
+  .spray-trigger {
     top: 74px;
-    right: 16px;
+    right: 18px;
     left: auto;
     bottom: auto;
     transform: none;
-    padding: 7px 14px;
     font-size: 9px;
   }
 

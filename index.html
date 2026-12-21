@@ -23,8 +23,8 @@
   </div>
 
   <!-- ================================================================
-       SINGLE CONTINUOUS PHOTOREALISTIC CINEMA STAGE (Acts I -> IV)
-       Apple/Dior 60fps Pre-decoded 96-Frame Real Glass Bottle Sequence
+       SINGLE CONTINUOUS PHOTOREALISTIC STAGE (Acts I -> IV)
+       Pure #000000 · Zero frames · 96-frame real crystal bottle sequence
        ================================================================ -->
   <div class="cinema-stage" id="cinema-stage" aria-hidden="true">
     <div class="cinema-beam" id="cinema-beam"></div>
@@ -33,28 +33,22 @@
       <canvas id="seq-canvas"></canvas>
     </div>
 
-    <!-- Colossal Engraved Chrome Wordmark (Center masked cleanly behind bottle) -->
+    <!-- Colossal Engraved Chrome MALVADOR (Masked cleanly behind bottle -> zero bleed) -->
     <div class="chrome-backdrop" id="chrome-backdrop">
       <span>MALVADOR</span>
     </div>
 
-    <!-- Ultra-Refined Hairline Champagne Glass Showcase (Act IV only) -->
-    <div class="glass-vault" id="glass-vault">
-      <div class="vault-rim vault-rim-top"></div>
-      <div class="vault-body"></div>
-      <div class="vault-rim vault-rim-bot"></div>
-    </div>
-
-    <div class="mobile-stage-scrim"></div>
+    <!-- Soft Frameless Volumetric Halo (Act IV — zero harsh wireframe box) -->
+    <div class="amber-aura" id="amber-aura"></div>
   </div>
 
-  <!-- Floating Interactive Mist Spray Trigger -->
-  <button type="button" class="spray-pill" id="spray-pill">
+  <!-- Frameless Floating Mist Trigger (Zero rectangle box) -->
+  <button type="button" class="spray-trigger hidden" id="spray-trigger">
     <span class="spray-dot"></span>
     <span>Xịt thử hương</span>
   </button>
 
-  <!-- Minimal Luxury Navigation -->
+  <!-- Ultra-Minimal Frameless Header -->
   <header class="site-header" id="site-header">
     <a href="#hero" class="brand" aria-label="Malvador">
       <img src="anh/logo-helmet-gold.webp" alt="Logo mũ giáp Malvador" draggable="false">
@@ -70,7 +64,7 @@
     </nav>
 
     <div class="header-right">
-      <a href="#dat-hang" class="btn-outline">Sở hữu</a>
+      <a href="#dat-hang" class="nav-cta">Sở hữu</a>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Mở menu"><span></span></button>
     </div>
   </header>
@@ -97,23 +91,20 @@
 
   <main>
     <!-- ================================================================
-         ACT I — HERO (Real Crystal Bottle + Colossal Engraved MALVADOR)
+         ACT I — HERO (Natural Flow · Outer Rails · Bottle 100% Unobstructed)
          ================================================================ -->
-    <section class="act act-hero" id="hero">
-      <div class="wrap hero-layout">
-        <div class="hero-left">
+    <section class="chapter chapter-hero" id="hero">
+      <div class="rail-wrap hero-rails">
+        <div class="rail-left push-left">
           <h1 class="display-h1">
             Bản lĩnh<br>chiến binh.
           </h1>
-          <div class="hero-meta-row">
-            <span>Nước hoa nam · 30 ml</span>
-            <span>UMIBIO</span>
-          </div>
+          <p class="hero-meta">Nước hoa nam · 30 ml · UMIBIO</p>
         </div>
 
-        <div class="hero-spacer" aria-hidden="true"></div>
+        <div class="bottle-sanctuary" aria-hidden="true"></div>
 
-        <div class="hero-right">
+        <div class="rail-right push-right">
           <p class="hero-lead">
             Tiêu hồng cay sắc khi chạm. Trầm hương ấm sâu khi gần. Da thuộc và hổ phách ở lại suốt đêm dài — tích hợp phức hợp <strong>SENSFEEL™ FOR HIM</strong>.
           </p>
@@ -132,120 +123,101 @@
 
     <!-- ================================================================
          ACT II — MỞ NẮP · PHUN SƯƠNG HỔ PHÁCH · BA TẦNG HƯƠNG
-         Pinned 220vh Runway: Cap lifts & sprays real volumetric mist on scroll
+         100% Natural Scroll Flow (NO fixed/sticky frozen text!)
+         Bottle glides left; frameless notes flow freely on far-right rail
          ================================================================ -->
-    <section class="act-runway runway-scent" id="tang-huong">
-      <div class="act-sticky act-scent">
-        <div class="wrap scent-layout">
-          <div class="scent-bottle-zone" aria-hidden="true"></div>
+    <section class="chapter chapter-scent" id="tang-huong">
+      <div class="rail-wrap scent-rails">
+        <div class="scent-sanctuary" aria-hidden="true"></div>
 
-          <div class="scent-ledger reveal">
+        <div class="scent-stream">
+          <div class="scent-intro push-right reveal">
             <h2 class="display-h2">Cay lúc chạm.<br>Trầm khi gần.</h2>
+            <p class="scent-sub">Chạm từng tầng hương để xịt thử ngay trên chai.</p>
+          </div>
 
-            <div class="scent-rows">
-              <button type="button" class="scent-row active" data-tier="dau">
-                <span class="scent-head">
-                  <span class="scent-num">01</span>
-                  <strong>Hương đầu</strong>
-                  <small>Mở đầu sắc nét</small>
-                </span>
-                <span class="scent-notes">
-                  Tiêu hồng, cam bergamot, quả lý chua đen, xô thơm, nhụy hoa nghệ tây, tinh dầu vỏ chanh
-                </span>
-              </button>
+          <button type="button" class="scent-item active push-right reveal" data-tier="dau">
+            <span class="scent-index">01 · MỞ ĐẦU SẮC NÉT</span>
+            <h3>Hương đầu</h3>
+            <p>Tiêu hồng, cam bergamot, quả lý chua đen, xô thơm, nhụy hoa nghệ tây, tinh dầu vỏ chanh</p>
+          </button>
 
-              <button type="button" class="scent-row" data-tier="giua">
-                <span class="scent-head">
-                  <span class="scent-num">02</span>
-                  <strong>Hương giữa</strong>
-                  <small>Ấm sâu khi gần</small>
-                </span>
-                <span class="scent-notes">
-                  Nhũ hương, hoa nhài, hoắc hương, hoa quả chín nhiệt đới, trầm hương, hoa linh lan
-                </span>
-              </button>
+          <button type="button" class="scent-item push-right reveal" data-tier="giua">
+            <span class="scent-index">02 · ẤM SÂU KHI GẦN</span>
+            <h3>Hương giữa</h3>
+            <p>Nhũ hương, hoa nhài, hoắc hương, hoa quả chín nhiệt đới, trầm hương, hoa linh lan</p>
+          </button>
 
-              <button type="button" class="scent-row" data-tier="cuoi">
-                <span class="scent-head">
-                  <span class="scent-num">03</span>
-                  <strong>Hương cuối</strong>
-                  <small>Dấu ấn ở lại</small>
-                </span>
-                <span class="scent-notes">
-                  Da thuộc, cỏ hương bài, hổ phách, xạ hương, rêu sồi, caramel, gỗ tuyết tùng
-                </span>
-              </button>
+          <button type="button" class="scent-item push-right reveal" data-tier="cuoi">
+            <span class="scent-index">03 · DẤU ẤN Ở LẠI</span>
+            <h3>Hương cuối</h3>
+            <p>Da thuộc, cỏ hương bài, hổ phách, xạ hương, rêu sồi, caramel, gỗ tuyết tùng</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACT III — SENSFEEL™ FOR HIM (Natural Flow On Outer Left & Right Rails)
+         ================================================================ -->
+    <section class="chapter chapter-sensfeel" id="sensfeel">
+      <div class="rail-wrap split-rails">
+        <div class="rail-left push-left reveal">
+          <h2 class="display-h2">Sức hút tự nhiên.<br>Mùi hương riêng anh.</h2>
+          <p class="editorial-copy">
+            Phức hợp <strong>SENSFEEL™ FOR HIM</strong> từ rễ <em>Coleus Forskohlii</em> &amp; lá trà <em>Camellia Sinensis</em> hỗ trợ cơ thể nam giới tỏa ra tín hiệu mùi tự nhiên đầy bản lĩnh, kết hợp <strong>Polycitronellol</strong> giúp khóa hương bay chậm trên da và cổ áo.
+          </p>
+        </div>
+
+        <div class="bottle-sanctuary" aria-hidden="true"></div>
+
+        <div class="rail-right sens-right push-right reveal">
+          <strong class="monumental-vol">30 ml</strong>
+          <p class="editorial-copy right-copy">
+            Xịt trước giờ hẹn 15 phút, cách da 10–15 cm ở cổ, sau tai hoặc cổ tay và để khô tự nhiên.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACT IV — LỚP GIÁP HỔ PHÁCH (Frameless Split Typography Around Bottle)
+         ================================================================ -->
+    <section class="chapter chapter-armor" id="lop-giap">
+      <div class="rail-wrap split-rails armor-rails">
+        <div class="rail-left push-left reveal">
+          <h2 class="chamber-word">Lớp giáp</h2>
+          <p class="editorial-copy">
+            Hộp kéo đen nhám dập bạc ánh kim chiếc mũ giáp chiến binh. Thân chai thủy tinh vuông 30 ml đen sâu từ vai chuyển sắc hổ phách dưới đáy, vòi xịt mạ vàng nguyên khối.
+          </p>
+        </div>
+
+        <div class="bottle-sanctuary" aria-hidden="true"></div>
+
+        <div class="rail-right armor-right push-right reveal">
+          <h2 class="chamber-word right">hổ phách.</h2>
+          <dl class="dossier-clean">
+            <div>
+              <dt>Phiếu công bố mỹ phẩm</dt>
+              <dd><button type="button" class="doc-link" data-zoom="anh/cbmp-1037.webp" data-alt="Phiếu công bố mỹ phẩm 1037/25/CBMP-HY">1037/25/CBMP-HY ↗</button></dd>
             </div>
-          </div>
+            <div>
+              <dt>Đơn vị chịu trách nhiệm</dt>
+              <dd><button type="button" class="doc-link" data-zoom="anh/cv-5678.webp" data-alt="Công văn UMIBIO 5678/SYT-NVD">Dược mỹ phẩm UMIBIO ↗</button></dd>
+            </div>
+            <div>
+              <dt>Mã số thuế doanh nghiệp</dt>
+              <dd class="mono-num">0111190571</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         ACT III — SENSFEEL™ FOR HIM (Real Swirling Golden-Amber Smoke)
+         ACT V — BỘ ẢNH NGƯỜI MẪU THẬT (Borderless Editorial Noir — Pure #000)
          ================================================================ -->
-    <section class="act-runway runway-sensfeel" id="sensfeel">
-      <div class="act-sticky act-sensfeel">
-        <div class="wrap sens-layout">
-          <div class="sens-left reveal">
-            <h2 class="display-h2">Sức hút tự nhiên.<br>Mùi hương riêng anh.</h2>
-            <p class="sens-copy">
-              Phức hợp <strong>SENSFEEL™ FOR HIM</strong> từ rễ <em>Coleus Forskohlii</em> &amp; lá trà <em>Camellia Sinensis</em> hỗ trợ cơ thể nam giới tỏa ra tín hiệu mùi tự nhiên đầy bản lĩnh, kết hợp <strong>Polycitronellol</strong> giúp khóa hương bay chậm trên da và cổ áo.
-            </p>
-          </div>
-
-          <div class="sens-spacer" aria-hidden="true"></div>
-
-          <div class="sens-right reveal">
-            <strong class="monumental-vol">30 ml</strong>
-            <p class="sens-usage">
-              Xịt trước giờ hẹn 15 phút, cách da 10–15 cm ở cổ, sau tai hoặc cổ tay và để khô tự nhiên.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT IV — LỚP GIÁP HỔ PHÁCH (Refined Hairline Optical Glass Vault)
-         ================================================================ -->
-    <section class="act-runway runway-chamber" id="lop-giap">
-      <div class="act-sticky act-chamber">
-        <div class="wrap chamber-layout">
-          <div class="chamber-left reveal">
-            <h2 class="chamber-word">Lớp giáp</h2>
-            <p class="chamber-copy">
-              Hộp kéo đen nhám dập bạc ánh kim chiếc mũ giáp chiến binh. Thân chai thủy tinh vuông 30 ml đen sâu từ vai chuyển sắc hổ phách dưới đáy, vòi xịt mạ vàng nguyên khối.
-            </p>
-          </div>
-
-          <div class="chamber-spacer" aria-hidden="true"></div>
-
-          <div class="chamber-right reveal">
-            <h2 class="chamber-word right">hổ phách.</h2>
-            <dl class="dossier-list">
-              <div>
-                <dt>Phiếu công bố mỹ phẩm</dt>
-                <dd><button type="button" class="doc-link" data-zoom="anh/cbmp-1037.webp" data-alt="Phiếu công bố mỹ phẩm 1037/25/CBMP-HY">1037/25/CBMP-HY ↗</button></dd>
-              </div>
-              <div>
-                <dt>Đơn vị chịu trách nhiệm</dt>
-                <dd><button type="button" class="doc-link" data-zoom="anh/cv-5678.webp" data-alt="Công văn UMIBIO 5678/SYT-NVD">Dược mỹ phẩm UMIBIO ↗</button></dd>
-              </div>
-              <div>
-                <dt>Mã số thuế doanh nghiệp</dt>
-                <dd class="mono-num">0111190571</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT V — BỘ ẢNH NGƯỜI MẪU THẬT (100% Real Drive Model Photography 2x Retina)
-         ================================================================ -->
-    <section class="solid-section lookbook-section" id="hinh-anh">
+    <section class="editorial-chapter lookbook-section" id="hinh-anh">
       <div class="wrap">
         <div class="section-header-split reveal">
           <h2 class="display-h2">Thức tỉnh<br>bản lĩnh.</h2>
@@ -275,9 +247,9 @@
     </section>
 
     <!-- ================================================================
-         ACT VI — CHỌN PHIÊN BẢN & ĐẶT HÀNG CHÍNH HÃNG UMIBIO
+         ACT VI — CHỌN PHIÊN BẢN & ĐẶT HÀNG CHÍNH HÃNG UMIBIO (Frameless)
          ================================================================ -->
-    <section class="solid-section boutique-section" id="dat-hang">
+    <section class="editorial-chapter boutique-section" id="dat-hang">
       <div class="wrap">
         <div class="boutique-grid">
           <div class="boutique-left reveal">
@@ -351,7 +323,7 @@
     </section>
   </main>
 
-  <!-- Official Minimal UMIBIO Footer -->
+  <!-- Official Frameless UMIBIO Footer -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="foot-top">

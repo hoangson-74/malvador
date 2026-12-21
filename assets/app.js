@@ -1,6 +1,8 @@
 /* ==========================================================================
-   MALVADOR v5 — APPLE / DIOR 60FPS PRE-DECODED PHOTOREALISTIC SEQUENCE ENGINE
-   Zero fake 3D blocks · Zero video lag · Instant 0ms scroll scrubbing
+   MALVADOR v6 — FRAMELESS NATURAL FLOW + MAGNETIC BOTTLE REPULSION ENGINE
+   - Zero frozen/sticky text: typography flows fluidly past the real bottle
+   - Magnetic lateral push gently parts left/right copy away from bottle center
+   - 96-frame 60fps pre-decoded photorealistic crystal bottle sequence
    ========================================================================== */
 (() => {
   'use strict';
@@ -36,7 +38,7 @@
   qs('#drawer-close')?.addEventListener('click', () => toggleDrawer(false));
   qsa('.drawer a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
 
-  /* 3. 96-Frame High-Sharpness Photorealistic Sequence Loader (0ms Scrub Latency!) */
+  /* 3. 96-Frame Real Crystal Bottle Sequence Preloader (0ms Scrub Latency) */
   const FRAME_COUNT = 96;
   const frames = new Array(FRAME_COUNT).fill(null);
   const ready = new Array(FRAME_COUNT).fill(false);
@@ -51,13 +53,12 @@
       ready[idx] = true;
       if (idx === 0) {
         drawCurrentFrame(true);
-        setTimeout(finishPreloader, 180);
+        setTimeout(finishPreloader, 160);
       }
     };
     frames[idx] = img;
   };
 
-  // Priority pass: Frame 0 immediate, then every 4th keyframe, then backfill all 96 smoothly
   loadFrame(0);
   setTimeout(() => {
     for (let i = 4; i < FRAME_COUNT; i += 4) loadFrame(i);
@@ -65,9 +66,9 @@
       for (let i = 1; i < FRAME_COUNT; i++) {
         if (i % 4 !== 0) loadFrame(i);
       }
-    }, 120);
-  }, 40);
-  setTimeout(finishPreloader, 1100);
+    }, 100);
+  }, 35);
+  setTimeout(finishPreloader, 1000);
 
   const getBestFrame = idx => {
     const k = clamp(Math.round(idx), 0, FRAME_COUNT - 1);
@@ -79,15 +80,15 @@
     return null;
   };
 
-  /* 4. Canvas Setup & Smart Responsive Framing */
+  /* 4. Canvas Setup */
   const stage = qs('#cinema-stage');
   const beam = qs('#cinema-beam');
   const seqWrap = qs('#seq-wrap');
   const canvas = qs('#seq-canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
   const chromeBackdrop = qs('#chrome-backdrop');
-  const glassVault = qs('#glass-vault');
-  const sprayPill = qs('#spray-pill');
+  const amberAura = qs('#amber-aura');
+  const sprayTrigger = qs('#spray-trigger');
 
   let cw = window.innerWidth;
   let ch = window.innerHeight;
@@ -103,20 +104,21 @@
   };
   window.addEventListener('resize', resizeCanvas, { passive: true });
 
-  /* 5. Continuous Scroll State -> Smooth Interpolated 60fps Engine */
-  const secHero = qs('#hero');
+  /* 5. Fluid Scroll Choreography & Magnetic Lateral Push (Zero Bottle Overlap!) */
   const secScent = qs('#tang-huong');
   const secSens = qs('#sensfeel');
-  const secChamber = qs('#lop-giap');
+  const secArmor = qs('#lop-giap');
   const secLookbook = qs('#hinh-anh');
-  const scentRows = qsa('.scent-row');
+  const scentItems = qsa('.scent-item');
+  const pushLeftEls = qsa('.push-left');
+  const pushRightEls = qsa('.push-right');
 
   const target = {
     frame: 0,
-    shiftX: 0,       // horizontal stage glide (px fraction of viewport width)
+    shiftX: 0,
     scale: 1.0,
     wordOp: 1.0,
-    vaultOp: 0.0,
+    auraOp: 0.0,
     stageOp: 1.0,
     beamOp: 1.0
   };
@@ -135,7 +137,32 @@
   }, { passive: true });
 
   const setActiveTier = tierIdx => {
-    scentRows.forEach((r, i) => r.classList.toggle('active', i === tierIdx));
+    scentItems.forEach((el, i) => el.classList.toggle('active', i === tierIdx));
+  };
+
+  /* Magnetic Lateral Repulsion: as text glides past the bottle's vertical zone, it parts smoothly outward! */
+  const updateMagneticRepulsion = () => {
+    const isDesktop = cw > 1100;
+    if (!isDesktop) {
+      pushLeftEls.forEach(el => el.style.setProperty('--push-x', '0px'));
+      pushRightEls.forEach(el => el.style.setProperty('--push-x', '0px'));
+      return;
+    }
+    const vh = Math.max(window.innerHeight, 600);
+    const center = vh * 0.5;
+    const applyPush = (els, dir) => {
+      for (const el of els) {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height * 0.5;
+        const dist = Math.abs(mid - center) / (vh * 0.55);
+        // Smooth bell curve peaking right at bottle height (0 -> 26px outward glide)
+        const proximity = Math.exp(-dist * dist * 2.1);
+        const px = dir * proximity * 24;
+        el.style.setProperty('--push-x', `${px.toFixed(1)}px`);
+      }
+    };
+    applyPush(pushLeftEls, -1);
+    applyPush(pushRightEls, +1);
   };
 
   const computeTargets = () => {
@@ -154,65 +181,70 @@
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + curId));
 
     const tScent = secScent ? secScent.offsetTop : vh;
-    const hScent = secScent ? secScent.offsetHeight : vh * 2;
+    const hScent = secScent ? secScent.offsetHeight : vh * 1.8;
     const tSens = secSens ? secSens.offsetTop : tScent + hScent;
-    const hSens = secSens ? secSens.offsetHeight : vh * 1.4;
-    const tChamb = secChamber ? secChamber.offsetTop : tSens + hSens;
-    const hChamb = secChamber ? secChamber.offsetHeight : vh * 1.3;
-    const tLook = secLookbook ? secLookbook.offsetTop : tChamb + hChamb;
+    const hSens = secSens ? secSens.offsetHeight : vh * 1.2;
+    const tArmor = secArmor ? secArmor.offsetTop : tSens + hSens;
+    const hArmor = secArmor ? secArmor.offsetHeight : vh * 1.2;
+    const tLook = secLookbook ? secLookbook.offsetTop : tArmor + hArmor;
 
-    // Normalized continuous progress across each act (Mobile leads slightly so golden mist blasts right when #tang-huong enters!)
+    // Continuous natural scroll progress across all 4 bottle chapters
     const pHero = clamp(sy / Math.max(tScent, 1), 0, 1);
-    const scentLead = isMob ? vh * 0.52 : vh * 0.35;
-    const pScent = clamp((sy - tScent + scentLead) / Math.max(hScent - vh * 0.25, vh * 0.8), 0, 1);
-    const pSens = clamp((sy - tSens + vh * 0.45) / Math.max(hSens - vh * 0.2, vh * 0.7), 0, 1);
-    const pChamb = clamp((sy - tChamb + vh * 0.45) / Math.max(hChamb - vh * 0.2, vh * 0.65), 0, 1);
-    const pOut = smoothstep(tLook - vh * 0.72, tLook - vh * 0.05, sy);
+    const scentLead = isMob ? vh * 0.52 : vh * 0.48;
+    const pScent = clamp((sy - tScent + scentLead) / Math.max(hScent, vh * 1.1), 0, 1);
+    const pSens = clamp((sy - tSens + vh * 0.52) / Math.max(hSens, vh * 0.8), 0, 1);
+    const pArmor = clamp((sy - tArmor + vh * 0.52) / Math.max(hArmor, vh * 0.8), 0, 1);
+    const pOut = smoothstep(tLook - vh * 0.65, tLook - vh * 0.05, sy);
 
-    // Map continuous scroll to the 96 photorealistic frames (ZERO cuts!):
-    // Hero: 0..10 | Act II Cap Lift + Mist Spray: 10..57 | Act III Smoke Swirl: 57..84 | Act IV Vault: 84..95
+    // Seamless continuous 96-frame mapping:
+    // Hero: 0..10 | Act II Cap Lift + Mist Spray: 10..57 | Act III Swirling Smoke: 57..84 | Act IV Aura: 84..95
     let frame = lerp(0, 10, pHero);
     if (pScent > 0) frame = lerp(10, 57, pScent);
     if (pSens > 0) frame = lerp(57, 84, pSens);
-    if (pChamb > 0) frame = lerp(84, 95, pChamb);
+    if (pArmor > 0) frame = lerp(84, 95, pArmor);
 
-    // Sync active scent tier row smoothly while scrolling through Act II spray!
-    if (pScent > 0.05 && pScent < 0.98 && !userSelectedTier) {
-      const tierIdx = pScent < 0.42 ? 0 : (pScent < 0.72 ? 1 : 2);
-      setActiveTier(tierIdx);
+    // Highlight whichever scent item is nearest viewport center as you scroll naturally!
+    if (pScent > 0.05 && pScent < 0.98 && !userSelectedTier && !isMob) {
+      let bestIdx = 0, bestDist = 1e9;
+      scentItems.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height * 0.5 - vh * 0.5);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      setActiveTier(bestIdx);
     }
 
-    // Smooth horizontal stage glide (Desktop glides left in Act II so mist sprays right into scent rows!)
-    const inScent = smoothstep(0.0, 0.20, pScent) * (1 - smoothstep(0.0, 0.35, pSens));
-    const shiftX = isMob ? 0 : -0.175 * inScent;
+    // Desktop bottle stays well clear on left (-21%) during Act II so golden mist stays left of far-right scent rail!
+    const inScent = smoothstep(0.0, 0.22, pScent) * (1 - smoothstep(0.0, 0.35, pSens));
+    const shiftX = isMob ? 0 : -0.205 * inScent;
 
-    // Gentle optical breathing scale across acts
-    const inChamb = smoothstep(0.08, 0.48, pChamb) * (1 - pOut);
+    // Bottle scales gently so it sits majestically inside the protected center sanctuary without ever touching outer rails!
+    const inSens = smoothstep(0.0, 0.35, pSens) * (1 - smoothstep(0.0, 0.4, pArmor));
+    const inArmor = smoothstep(0.08, 0.45, pArmor) * (1 - pOut);
     const scale = isMob
       ? 1.0
-      : lerp(1.0, 1.06, inScent) * lerp(1.0, 0.94, inChamb);
+      : lerp(0.96, 0.92, inScent) * lerp(1.0, 0.90, inSens) * lerp(1.0, 0.88, inArmor);
 
     target.frame = frame;
     target.shiftX = shiftX;
     target.scale = scale;
-    target.wordOp = clamp(1 - pHero * 1.65, 0, 1);
-    target.vaultOp = inChamb;
+    target.wordOp = clamp(1 - pHero * 1.55, 0, 1);
+    target.auraOp = inArmor;
     target.stageOp = 1 - pOut;
     target.beamOp = clamp((1 - inScent * 0.45) * (1 - pOut), 0, 1);
 
-    // Floating spray trigger: Hidden on Hero (Hero already has "Mở nắp xịt thử" + CUỘN!) -> appears cleanly in Acts II-IV!
-    if (sprayPill) {
-      const hidePill = isMob ? (pScent < 0.05 || pSens > 0.25) : (pScent < 0.04 || pOut > 0.25);
-      sprayPill.classList.toggle('hidden', hidePill);
-      sprayPill.style.setProperty('--pill-x', isMob ? '0px' : `${(shiftX * cw * 0.85).toFixed(1)}px`);
+    if (sprayTrigger) {
+      const hideTrigger = isMob ? (pScent < 0.05 || pSens > 0.25) : (pScent < 0.04 || pOut > 0.25);
+      sprayTrigger.classList.toggle('hidden', hideTrigger);
+      sprayTrigger.style.setProperty('--pill-x', isMob ? '0px' : `${(shiftX * cw * 0.95).toFixed(1)}px`);
     }
+
+    updateMagneticRepulsion();
   };
 
-  /* 6. Crisp Retina Canvas Draw (Smart Framing on Both Desktop 1440px & Mobile 375px!) */
+  /* 6. Crisp Retina Canvas Renderer */
   const drawCurrentFrame = (force = false) => {
-    const frameIdx = burstActive
-      ? cur.burstFrame
-      : cur.frame;
+    const frameIdx = burstActive ? cur.burstFrame : cur.frame;
     const img = getBestFrame(frameIdx);
     if (!img) return;
 
@@ -230,17 +262,16 @@
     const isMob = cw <= 768;
 
     if (!isMob) {
-      // Desktop: Crisp cinematic fit preserving 100% of mist jet + optical crystal sharpness!
-      const fitScale = Math.min(W / iw, H / ih) * 1.06 * cur.scale;
+      const fitScale = Math.min(W / iw, H / ih) * 0.98 * cur.scale;
       const dw = iw * fitScale;
       const dh = ih * fitScale;
       const dx = (W - dw) * 0.5 + cur.shiftX * W;
-      const dy = (H - dh) * 0.52;
+      const dy = (H - dh) * 0.51;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, dx, dy, dw, dh);
     } else {
-      // Mobile 375x812: Dynamic editorial crop framed cleanly in top 39% stage (ZERO overlap with text below!)
+      // Mobile 375px: Crisp crop pinned cleanly in the top 39% viewing sky above the black scroll curtain
       const sprayPan = smoothstep(22, 46, frameIdx) * (1 - smoothstep(60, 82, frameIdx));
       const sw = lerp(860, 1220, sprayPan);
       const sx = lerp(370, 380, sprayPan);
@@ -262,18 +293,17 @@
   /* 7. 60fps Continuous Animation Loop */
   const tick = now => {
     const t = now * 0.001;
-    const k = 0.14;
+    const k = 0.13;
     cur.frame += (target.frame - cur.frame) * k;
     cur.shiftX += (target.shiftX - cur.shiftX) * k;
     cur.scale += (target.scale - cur.scale) * k;
     cur.wordOp += (target.wordOp - cur.wordOp) * k;
-    cur.vaultOp += (target.vaultOp - cur.vaultOp) * k;
+    cur.auraOp += (target.auraOp - cur.auraOp) * k;
     cur.stageOp += (target.stageOp - cur.stageOp) * k;
     cur.beamOp += (target.beamOp - cur.beamOp) * k;
-    smx += (mouseX - smx) * 0.06;
-    smy += (mouseY - smy) * 0.06;
+    smx += (mouseX - smx) * 0.055;
+    smy += (mouseY - smy) * 0.055;
 
-    // Interactive on-demand mist burst replay (frames 22 -> 58 smoothly over 1.55s!)
     if (burstActive) {
       const elapsed = (now - burstStart) / 1550;
       if (elapsed >= 1) {
@@ -286,11 +316,9 @@
 
     if (cur.stageOp > 0.01) {
       drawCurrentFrame(false);
-
-      // Gentle 3D levitation & subtle mouse tilt on the photorealistic bottle stage
-      const floatY = Math.sin(t * 1.35) * 4.5;
-      const rx = -smy * 3.2;
-      const ry = smx * 4.5;
+      const floatY = Math.sin(t * 1.3) * 4.5;
+      const rx = -smy * 3.0;
+      const ry = smx * 4.2;
       if (seqWrap) {
         seqWrap.style.transform = `perspective(1400px) translate3d(0, ${floatY.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       }
@@ -302,41 +330,36 @@
       chromeBackdrop.style.opacity = cur.wordOp.toFixed(3);
       chromeBackdrop.style.transform = `translate3d(${(-smx * 16).toFixed(1)}px, 0, 0)`;
     }
-    if (glassVault) {
-      glassVault.style.opacity = cur.vaultOp.toFixed(3);
-      const vs = lerp(0.94, 1.0, cur.vaultOp);
-      glassVault.style.transform = `translate(-50%, -50%) scale(${vs.toFixed(3)})`;
-    }
+    if (amberAura) amberAura.style.opacity = cur.auraOp.toFixed(3);
 
     requestAnimationFrame(tick);
   };
 
   window.addEventListener('scroll', computeTargets, { passive: true });
+  window.addEventListener('resize', updateMagneticRepulsion, { passive: true });
   resizeCanvas();
   computeTargets();
-  // Snap initial state immediately on first paint so there is zero slide-in glitch
   Object.assign(cur, target);
   drawCurrentFrame(true);
   requestAnimationFrame(tick);
 
-  /* 8. Interactive Spray Replay Triggers (Hero + Pill + 3 Official Scent Tiers) */
+  /* 8. Interactive Spray Replay Triggers */
   const triggerSprayBurst = () => {
     burstActive = true;
     burstStart = performance.now();
     cur.burstFrame = 22;
   };
 
-  sprayPill?.addEventListener('click', triggerSprayBurst);
+  sprayTrigger?.addEventListener('click', triggerSprayBurst);
   qs('#hero-spray-link')?.addEventListener('click', () => {
     if (secScent) {
-      const y = secScent.offsetTop + Math.min(window.innerHeight * 0.45, 420);
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: secScent.offsetTop + 140, behavior: 'smooth' });
     }
-    setTimeout(triggerSprayBurst, 350);
+    setTimeout(triggerSprayBurst, 420);
   });
 
-  scentRows.forEach((row, idx) => {
-    row.addEventListener('click', () => {
+  scentItems.forEach((el, idx) => {
+    el.addEventListener('click', () => {
       userSelectedTier = true;
       setActiveTier(idx);
       triggerSprayBurst();
