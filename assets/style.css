@@ -137,23 +137,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85));
 }
 
-/* Floating Real Cutout 3D Bottle Rig */
+/* Floating Real Cutout 3D Bottle Rig (2x Retina Crisp — zero GPU raster blur) */
 .bottle-rig {
   position: absolute;
   top: 50%; left: 50%;
-  width: min(37vh, 310px);
-  aspect-ratio: 519 / 803;
-  margin-left: calc(min(37vh, 310px) / -2);
-  margin-top: calc((min(37vh, 310px) * 803 / 519) / -2);
+  width: min(37vh, 305px);
+  aspect-ratio: 1041 / 1614;
+  margin-left: calc(min(37vh, 305px) / -2);
+  margin-top: calc((min(37vh, 305px) * 1614 / 1041) / -2);
   perspective: 1400px;
-  will-change: transform, opacity;
 }
 .bottle-card {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 .b-img {
   position: absolute;
@@ -161,9 +159,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter:
-    drop-shadow(0 36px 52px rgba(0, 0, 0, 0.96))
-    drop-shadow(0 0 28px rgba(245, 243, 239, 0.10));
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 36px 52px rgba(0, 0, 0, 0.96));
   transition: opacity 0.45s var(--ease);
 }
 .b-img.open { opacity: 0; }
@@ -453,12 +451,12 @@ main { position: relative; z-index: 10; }
 }
 
 /* ==========================================================================
-   CHAPTERS II & III — SCROLL-EXPANDING FULL-SCREEN TVC THEATERS
+   CHAPTERS II & III — SCROLL-SCRUBBED PINNED 1080P CINEMA THEATERS
    ========================================================================== */
 .tvc-section {
   position: relative;
-  height: 155vh;
-  background: var(--void);
+  height: 255vh;
+  background: #000;
   z-index: 20;
 }
 .tvc-sticky {
@@ -470,7 +468,7 @@ main { position: relative; z-index: 10; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--void);
+  background: #000;
 }
 .tvc-frame {
   position: relative;
@@ -478,15 +476,20 @@ main { position: relative; z-index: 10; }
   height: 100%;
   overflow: hidden;
   background: #000;
-  clip-path: inset(var(--inset-y, 5%) var(--inset-x, 5%));
+  clip-path: inset(var(--inset-y, 3.5%) var(--inset-x, 4%));
   will-change: clip-path;
 }
 .tvc-frame video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  max-width: 1920px;
+  max-height: 1080px;
+  object-fit: contain;
+  background: #000;
 }
 .tvc-scrim {
   position: absolute;
@@ -1084,12 +1087,22 @@ main { position: relative; z-index: 10; }
   .tvc-sticky { position: relative; height: auto; display: block; }
   .tvc-frame {
     clip-path: none !important;
-    min-height: 78svh;
+    min-height: 76svh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .tvc-frame video { object-fit: cover; }
+  .tvc-frame video {
+    position: absolute;
+    inset: 0;
+    top: 0; left: 0;
+    transform: none;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+  }
   .tvc-top-bar {
     position: relative;
     top: auto; left: auto; right: auto;

@@ -38,7 +38,7 @@
   qs('#drawer-close')?.addEventListener('click', () => toggleDrawer(false));
   qsa('.drawer a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
 
-  /* 3. Dual Full-Screen TVC Auto-Playback (plays cleanly when >= 40% visible) */
+  /* 3. Scroll-Locked 1080p Cinema Scrubbing (Desktop) + Instant Fast-Cut Autoplay (Mobile) */
   const sprayVideo = qs('#tvc-spray-video');
   const modelVideo = qs('#tvc-model-video');
   const sprayBar = qs('#spray-bar');
@@ -48,23 +48,30 @@
   const secSpray = qs('#tvc-xit-huong');
   const secModel = qs('#tvc-nguoi-mau');
 
-  const bindAutoplay = vid => {
+  let sprayManualUntil = 0;
+  let modelManualUntil = 0;
+  let spraySmoothT = 0;
+  let modelSmoothT = 0;
+
+  // On Mobile (<=768px), autoplay fast-cut 5.3s / 5.8s videos immediately when visible
+  const bindMobileAutoplay = vid => {
     if (!vid || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(entries => {
+      if (window.innerWidth > 768) return;
       entries.forEach(en => {
-        if (en.isIntersecting && en.intersectionRatio >= 0.35) {
+        if (en.isIntersecting && en.intersectionRatio >= 0.25) {
           vid.play().catch(() => {});
         } else {
           vid.pause();
         }
       });
-    }, { threshold: [0, 0.35, 0.7] });
+    }, { threshold: [0, 0.25, 0.6] });
     io.observe(vid);
   };
-  bindAutoplay(sprayVideo);
-  bindAutoplay(modelVideo);
+  bindMobileAutoplay(sprayVideo);
+  bindMobileAutoplay(modelVideo);
 
-  // Beat jump controls for TVC #1
+  // Beat jump controls for TVC #1 (snappy 5.37s timeline!)
   const beatBtns = qsa('.beat-btn');
   beatBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -72,6 +79,7 @@
       beatBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (sprayVideo) {
+        sprayManualUntil = performance.now() + 5600;
         try {
           sprayVideo.currentTime = targetTime;
           sprayVideo.play().catch(() => {});
@@ -82,31 +90,81 @@
 
   qs('#replay-spray-btn')?.addEventListener('click', () => {
     if (!sprayVideo) return;
+    sprayManualUntil = performance.now() + 5600;
     try {
-      sprayVideo.currentTime = 4.1;
+      sprayVideo.currentTime = 0.05;
       sprayVideo.play().catch(() => {});
     } catch (_e) {}
-    beatBtns.forEach(b => b.classList.toggle('active', b.dataset.time === '4.2'));
   });
 
   qs('#replay-model-btn')?.addEventListener('click', () => {
     if (!modelVideo) return;
+    modelManualUntil = performance.now() + 6000;
     try {
-      modelVideo.currentTime = 0;
+      modelVideo.currentTime = 0.05;
       modelVideo.play().catch(() => {});
     } catch (_e) {}
   });
 
-  // Update cinema timeline bars & highlight active beat cleanly
-  const updateCinemaHud = () => {
-    if (sprayVideo && sprayBar && sprayVideo.duration) {
-      const t = sprayVideo.currentTime || 0;
-      sprayBar.style.width = `${(t / sprayVideo.duration) * 100}%`;
-      const activeKey = t < 3.0 ? '0.5' : t < 4.1 ? '3.1' : t < 7.0 ? '4.2' : '7.2';
-      beatBtns.forEach(b => b.classList.toggle('active', b.dataset.time === activeKey));
+  // Cancel manual autoplay smoothly if user manually scrolls the wheel inside a TVC chapter
+  window.addEventListener('wheel', () => {
+    if (window.innerWidth > 768) {
+      sprayManualUntil = 0;
+      modelManualUntil = 0;
     }
-    if (modelVideo && modelBar && modelVideo.duration) {
-      modelBar.style.width = `${((modelVideo.currentTime || 0) / modelVideo.duration) * 100}%`;
+  }, { passive: true });
+
+  // Drive a pinned TVC video directly with scroll progress (0% -> 100%) so user NEVER scrolls past the action!
+  const drivePinnedTvc = (section, frame, video, bar, manualUntil, smoothRef, now) => {
+    if (!section || !frame || !video) return smoothRef;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const dur = (video.duration && isFinite(video.duration)) ? video.duration : 5.5;
+
+    if (vw <= 768) {
+      if (bar && dur) bar.style.width = `${((video.currentTime || 0) / dur) * 100}%`;
+      return video.currentTime || 0;
+    }
+
+    const rc = section.getBoundingClientRect();
+    const travel = Math.max(section.offsetHeight - vh, 1);
+
+    // Smoothly expand clip-path from subtle frame to full 100% cinema right as top locks
+    const enter = smoothstep(vh * 0.72, 0, rc.top);
+    const leave = 1 - smoothstep(0, -vh * 0.45, rc.bottom - vh);
+    const open = clamp(Math.min(enter, leave), 0, 1);
+    frame.style.setProperty('--inset-y', `${((1 - open) * 3.8).toFixed(2)}%`);
+    frame.style.setProperty('--inset-x', `${((1 - open) * 4.2).toFixed(2)}%`);
+
+    // Map entire sticky scroll travel + slight entry lead-in smoothly across 0 -> dur
+    const rawProg = clamp((-rc.top + vh * 0.14) / (travel + vh * 0.14), 0, 1);
+    const targetT = rawProg * Math.max(dur - 0.04, 0.1);
+
+    if (now < manualUntil) {
+      if (video.paused) video.play().catch(() => {});
+      smoothRef = video.currentTime || 0;
+    } else if (rc.top < vh && rc.bottom > 0) {
+      if (!video.paused) video.pause();
+      smoothRef = lerp(smoothRef, targetT, 0.22);
+      if (Math.abs((video.currentTime || 0) - smoothRef) > 0.02) {
+        try { video.currentTime = smoothRef; } catch (_e) {}
+      }
+    } else {
+      if (!video.paused) video.pause();
+    }
+
+    if (bar && dur) bar.style.width = `${clamp((smoothRef / dur) * 100, 0, 100)}%`;
+    return smoothRef;
+  };
+
+  const updateCinemaHud = now => {
+    spraySmoothT = drivePinnedTvc(secSpray, sprayFrame, sprayVideo, sprayBar, sprayManualUntil, spraySmoothT, now);
+    modelSmoothT = drivePinnedTvc(secModel, modelFrame, modelVideo, modelBar, modelManualUntil, modelSmoothT, now);
+
+    if (sprayVideo) {
+      const t = spraySmoothT;
+      const activeKey = t < 1.05 ? '0.1' : t < 3.45 ? '1.2' : '3.6';
+      beatBtns.forEach(b => b.classList.toggle('active', b.dataset.time === activeKey));
     }
   };
 
@@ -115,7 +173,6 @@
   const chromeWord = qs('#chrome-word');
   const bottleRig = qs('#bottle-rig');
   const bottleCard = qs('#bottle-card');
-  const bottleSpec = qs('#bottle-specular');
   const secHero = qs('#hero');
   const secChamber = qs('#lop-giap');
   const secLookbook = qs('#hinh-anh');
@@ -138,20 +195,6 @@
     chamberStrength: 0
   };
 
-  const applyCinemaExpand = (section, frame) => {
-    if (!section || !frame || window.innerWidth <= 768) return;
-    const rc = section.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // Expand smoothly from 5.5% inset to 0% full-bleed as section enters viewport
-    const enter = smoothstep(vh * 0.85, 0, rc.top);
-    const leave = 1 - smoothstep(0, -vh * 0.55, rc.bottom - vh);
-    const open = clamp(Math.min(enter, leave), 0, 1);
-    const insetY = ((1 - open) * 5.2).toFixed(2);
-    const insetX = ((1 - open) * 5.8).toFixed(2);
-    frame.style.setProperty('--inset-y', `${insetY}%`);
-    frame.style.setProperty('--inset-x', `${insetX}%`);
-  };
-
   const startTime = performance.now();
   const loop = now => {
     const t = (now - startTime) * 0.001;
@@ -170,10 +213,8 @@
     }
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + curId));
 
-    // Scroll-expanding full-screen TVC theaters
-    applyCinemaExpand(secSpray, sprayFrame);
-    applyCinemaExpand(secModel, modelFrame);
-    updateCinemaHud();
+    // Drive scroll-scrubbed pinned 1080p TVC theaters
+    updateCinemaHud(now);
 
     // Compute targets for Hero (Act I) and WebGL Chamber (Act IV)
     const heroExit = secSpray ? smoothstep(secHero.offsetTop + vh * 0.25, secSpray.offsetTop - vh * 0.12, sy) : 0;
@@ -188,7 +229,7 @@
     const tgtStage = clamp(Math.max(inHero, inChamber), 0, 1);
     const tgtWord = inHero;
     const tgtBottleY = lerp(0, -48, heroExit) * (1 - chamberIn) + lerp(44, 0, chamberIn) * chamberIn - chamberOut * 90;
-    const tgtBottleScale = lerp(1.02, 0.86, inChamber);
+    const tgtBottleScale = lerp(1.0, 0.86, inChamber);
     const tgtBeam = clamp(inHero * 1.0 + inChamber * 0.72, 0.08, 1.0);
     const tgtWarmth = lerp(0.06, 0.22, inChamber);
     const tgtFilaments = clamp(inHero * 0.18 + inChamber * 1.0, 0.06, 1.0);
@@ -233,7 +274,6 @@
         const rotZ = Math.cos(t * 0.9) * 1.4;
         bottleRig.style.transform = `translate3d(${(smx * 14).toFixed(1)}px, ${(cur.bottleY + floatY).toFixed(1)}px, 0) scale(${cur.bottleScale.toFixed(3)})`;
         bottleCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
-        bottleSpec?.style.setProperty('--glint-x', `${(Math.sin(t * 0.85) * 42 + smx * 28).toFixed(1)}px`);
       }
     }
 
