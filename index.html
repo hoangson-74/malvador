@@ -21,22 +21,21 @@
     <span>MALVADOR</span>
   </div>
 
-  <!-- Persistent GPU WebGL2 Stage (Platinum Spotlight + 5200 3D Filaments + Optical Glass Chamber) -->
-  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <!-- ONE CONTINUOUS REAL-TIME THREE.JS 3D WORLD (Zero cuts, 2x Retina crisp) -->
+  <canvas id="stage-3d-canvas" aria-hidden="true"></canvas>
 
-  <!-- Fixed 3D Architectural Stage (Giant Chrome Wordmark + Real Levitating Bottle) -->
-  <div class="stage-3d" id="stage-3d" aria-hidden="true">
-    <div class="chrome-word" id="chrome-word"><span>MALVADOR</span></div>
-
-    <div class="bottle-rig" id="bottle-rig">
-      <div class="bottle-card" id="bottle-card">
-        <img class="b-img capped" src="anh/bottle-capped.webp" alt="Nước hoa nam Malvador 30 ml" draggable="false">
-        <img class="b-img open" src="anh/bottle-open.webp" alt="Vòi xịt vàng Malvador 30 ml" draggable="false">
-      </div>
-    </div>
+  <!-- Giant Chiseled Chrome Wordmark (Moves continuously behind the 3D bottle) -->
+  <div class="chrome-backdrop" id="chrome-backdrop" aria-hidden="true">
+    <span>MALVADOR</span>
   </div>
 
-  <!-- Razor-Clean Luxury Navigation -->
+  <!-- Floating Interactive 3D Spray Trigger -->
+  <button type="button" class="spray-pill" id="spray-pill">
+    <span class="spray-dot"></span>
+    <span>Xịt thử hương</span>
+  </button>
+
+  <!-- Minimal Luxury Navigation -->
   <header class="site-header" id="site-header">
     <a href="#hero" class="brand" aria-label="Malvador">
       <img src="anh/logo-helmet-gold.webp" alt="Logo mũ giáp Malvador" draggable="false">
@@ -45,9 +44,8 @@
 
     <nav class="nav" aria-label="Điều hướng chính">
       <a href="#hero" class="active">Bản lĩnh</a>
-      <a href="#tvc-xit-huong">Bung hương</a>
       <a href="#tang-huong">Tầng hương</a>
-      <a href="#tvc-nguoi-mau">Khoảnh khắc</a>
+      <a href="#sensfeel">SensFeel™</a>
       <a href="#lop-giap">Lớp giáp</a>
       <a href="#hinh-anh">Hình ảnh</a>
     </nav>
@@ -69,9 +67,8 @@
     </div>
     <nav class="drawer-nav">
       <a href="#hero">Bản lĩnh chiến binh</a>
-      <a href="#tvc-xit-huong">TVC Bung hương</a>
       <a href="#tang-huong">Ba tầng hương</a>
-      <a href="#tvc-nguoi-mau">Khoảnh khắc xịt hương</a>
+      <a href="#sensfeel">SensFeel™ For Him</a>
       <a href="#lop-giap">Lớp giáp hổ phách</a>
       <a href="#hinh-anh">Hình ảnh thực tế</a>
       <a href="#dat-hang">Đặt hàng chính hãng</a>
@@ -81,9 +78,9 @@
 
   <main>
     <!-- ================================================================
-         CHAPTER I — HERO (WebGL Platinum Beam + Chrome Wordmark + 3D Bottle)
+         ACT I — HERO (Real 3D Floating Bottle + Platinum Volumetric Beam)
          ================================================================ -->
-    <section class="chapter chapter-hero" id="hero">
+    <section class="act act-hero" id="hero">
       <div class="wrap hero-layout">
         <div class="hero-left">
           <h1 class="display-h1">
@@ -95,13 +92,7 @@
           </div>
         </div>
 
-        <div class="mb-hero-stage" aria-hidden="true">
-          <div class="mb-chrome-word">MALVADOR</div>
-          <div class="mb-bottle-rig" id="mb-bottle-rig">
-            <img class="capped" src="anh/bottle-capped.webp" alt="Nước hoa nam Malvador 30 ml" draggable="false">
-            <img class="open" src="anh/bottle-open.webp" alt="Vòi xịt vàng Malvador" draggable="false">
-          </div>
-        </div>
+        <div class="hero-spacer" aria-hidden="true"></div>
 
         <div class="hero-right">
           <p class="hero-lead">
@@ -109,161 +100,101 @@
           </p>
           <div class="hero-cta-row">
             <a href="#dat-hang" class="btn-alabaster">Sở hữu Malvador</a>
-            <a href="#tvc-xit-huong" class="btn-ghost-link">Xem phim xịt hương</a>
+            <button type="button" class="btn-ghost-link" id="hero-spray-link">Mở nắp xịt thử</button>
           </div>
         </div>
       </div>
 
-      <a href="#tvc-xit-huong" class="scroll-cue" aria-label="Cuộn xuống">
+      <a href="#tang-huong" class="scroll-cue" aria-label="Cuộn xuống">
         <span>CUỘN</span>
         <i></i>
       </a>
     </section>
 
     <!-- ================================================================
-         CHAPTER II — FULL-SCREEN TVC #1: BUNG SƯƠNG HƯƠNG (Scroll-Expanding Theater)
+         ACT II — MỞ NẮP 3D · XỊT HƯƠNG · BA TẦNG HƯƠNG (Continuous 3D Bottle)
          ================================================================ -->
-    <section class="tvc-section" id="tvc-xit-huong" aria-label="Phim giới thiệu xịt hương Malvador">
-      <div class="tvc-sticky">
-        <div class="tvc-frame" id="tvc-spray-frame">
-          <video
-            id="tvc-spray-video"
-            src="anh/malvador-seedance.mp4"
-            poster="anh/seedance-poster.webp"
-            muted loop playsinline preload="auto" draggable="false"
-          ></video>
-          <div class="tvc-scrim"></div>
+    <section class="act act-scent" id="tang-huong">
+      <div class="wrap scent-layout">
+        <div class="scent-bottle-zone" aria-hidden="true"></div>
 
-          <div class="tvc-top-bar">
-            <span class="tvc-index">CHƯƠNG I · PHIM SẢN PHẨM</span>
-            <span class="tvc-code">CUỘN CHẬM ĐỂ XEM TỪNG NHỊP XỊT · 1080P</span>
-          </div>
+        <div class="scent-ledger reveal">
+          <h2 class="display-h2">Cay lúc chạm.<br>Trầm khi gần.</h2>
 
-          <div class="tvc-bottom-bar">
-            <div class="tvc-headline-group">
-              <h2 class="tvc-title">Mở lớp giáp. Bung làn hương.</h2>
-              <div class="tvc-beats" role="group" aria-label="Chọn khoảnh khắc phim">
-                <button type="button" class="beat-btn active" data-tvc="spray" data-time="0.1">01 · Nâng nắp</button>
-                <button type="button" class="beat-btn" data-tvc="spray" data-time="1.2">02 · Xịt sương hương</button>
-                <button type="button" class="beat-btn" data-tvc="spray" data-time="3.6">03 · Khói trầm</button>
-              </div>
-            </div>
+          <div class="scent-rows">
+            <button type="button" class="scent-row active" data-tier="dau">
+              <span class="scent-head">
+                <span class="scent-num">01</span>
+                <strong>Hương đầu</strong>
+                <small>Mở đầu sắc nét</small>
+              </span>
+              <span class="scent-notes">
+                Tiêu hồng, cam bergamot, quả lý chua đen, xô thơm, nhụy hoa nghệ tây, tinh dầu vỏ chanh
+              </span>
+            </button>
 
-            <div class="tvc-controls">
-              <button type="button" class="btn-outline-sm" id="replay-spray-btn">Phát tự động cảnh xịt</button>
-              <div class="tvc-progress" aria-hidden="true"><span id="spray-bar"></span></div>
-            </div>
+            <button type="button" class="scent-row" data-tier="giua">
+              <span class="scent-head">
+                <span class="scent-num">02</span>
+                <strong>Hương giữa</strong>
+                <small>Ấm sâu khi gần</small>
+              </span>
+              <span class="scent-notes">
+                Nhũ hương, hoa nhài, hoắc hương, hoa quả chín nhiệt đới, trầm hương, hoa linh lan
+              </span>
+            </button>
+
+            <button type="button" class="scent-row" data-tier="cuoi">
+              <span class="scent-head">
+                <span class="scent-num">03</span>
+                <strong>Hương cuối</strong>
+                <small>Dấu ấn ở lại</small>
+              </span>
+              <span class="scent-notes">
+                Da thuộc, cỏ hương bài, hổ phách, xạ hương, rêu sồi, caramel, gỗ tuyết tùng
+              </span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CHAPTER II-B — BA TẦNG HƯƠNG (Architectural Museum Index — Exact Brief)
+         ACT III — SENSFEEL™ FOR HIM (5,600 True 3D Depth-Sorted Silk Filaments)
          ================================================================ -->
-    <section class="solid-section scent-section" id="tang-huong">
-      <div class="wrap">
-        <div class="section-header-split reveal">
-          <h2 class="display-h2">Cay lúc chạm.<br>Trầm khi gần.</h2>
-          <p class="section-aside">
-            Cấu trúc ba tầng hương chính thức của Malvador 30 ml — chuyển sắc mượt từ nốt gia vị mở đầu sang lõi trầm hương và nền da thuộc lưu sâu.
+    <section class="act act-sensfeel" id="sensfeel">
+      <div class="wrap sens-layout">
+        <div class="sens-left reveal">
+          <h2 class="display-h2">Sức hút tự nhiên.<br>Mùi hương riêng anh.</h2>
+          <p class="sens-copy">
+            Phức hợp <strong>SENSFEEL™ FOR HIM</strong> từ rễ <em>Coleus Forskohlii</em> &amp; lá trà <em>Camellia Sinensis</em> hỗ trợ cơ thể nam giới tỏa ra tín hiệu mùi tự nhiên đầy bản lĩnh, kết hợp <strong>Polycitronellol</strong> giúp khóa hương bay chậm trên da và cổ áo.
           </p>
         </div>
 
-        <div class="scent-museum reveal">
-          <article class="scent-col">
-            <div class="scent-col-top">
-              <span class="scent-num">01</span>
-              <h3>Hương đầu</h3>
-            </div>
-            <p class="scent-list">
-              Tiêu hồng, cam bergamot, quả lý chua đen, xô thơm, nhụy hoa nghệ tây, tinh dầu vỏ chanh
-            </p>
-            <span class="scent-phase">Ấn tượng sắc nét ngay giây chạm đầu tiên</span>
-          </article>
+        <div class="sens-spacer" aria-hidden="true"></div>
 
-          <article class="scent-col">
-            <div class="scent-col-top">
-              <span class="scent-num">02</span>
-              <h3>Hương giữa</h3>
-            </div>
-            <p class="scent-list">
-              Nhũ hương, hoa nhài, hoắc hương, hoa quả chín nhiệt đới, trầm hương, hoa linh lan
-            </p>
-            <span class="scent-phase">Chiều sâu ấm nồng khi đứng sát khoảng cách gần</span>
-          </article>
-
-          <article class="scent-col">
-            <div class="scent-col-top">
-              <span class="scent-num">03</span>
-              <h3>Hương cuối</h3>
-            </div>
-            <p class="scent-list">
-              Da thuộc, cỏ hương bài, hổ phách, xạ hương, rêu sồi, caramel, gỗ tuyết tùng
-            </p>
-            <span class="scent-phase">Dấu ấn nam tính bền bỉ trên da và cổ áo</span>
-          </article>
+        <div class="sens-right reveal">
+          <strong class="monumental-vol">30 ml</strong>
+          <p class="sens-usage">
+            Xịt trước giờ hẹn 15 phút, cách da 10–15 cm ở cổ, sau tai hoặc cổ tay và để khô tự nhiên.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CHAPTER III — FULL-SCREEN TVC #2: NGƯỜI MẪU BẮT CHAI & XỊT LÊN NGƯỜI
+         ACT IV — LỚP GIÁP HỔ PHÁCH (Real 3D Optical Fresnel Glass Chamber)
          ================================================================ -->
-    <section class="tvc-section tvc-model-section" id="tvc-nguoi-mau" aria-label="Phim người mẫu bắt chai và xịt nước hoa Malvador">
-      <div class="tvc-sticky">
-        <div class="tvc-frame" id="tvc-model-frame">
-          <video
-            id="tvc-model-video"
-            src="anh/malvador-model-catch.mp4"
-            poster="anh/model-catch-poster.webp"
-            muted loop playsinline preload="auto" draggable="false"
-          ></video>
-          <div class="tvc-scrim tvc-scrim-model"></div>
-
-          <div class="tvc-top-bar">
-            <span class="tvc-index">CHƯƠNG II · BẮT CHAI &amp; XỊT HƯƠNG</span>
-            <span class="tvc-code">CUỘN ĐỂ NGƯỜI MẪU BẮT CHAI VÀ XỊT LÊN CỔ</span>
-          </div>
-
-          <div class="tvc-bottom-bar">
-            <div class="tvc-headline-group">
-              <h2 class="tvc-title">Bắt trọn khoảnh khắc.<br>Khóa chặt dấu ấn.</h2>
-              <p class="tvc-desc">
-                Phức hợp <strong>SENSFEEL™ FOR HIM</strong> từ rễ <em>Coleus Forskohlii</em> &amp; lá trà <em>Camellia Sinensis</em> kết hợp <strong>Polycitronellol</strong> giúp mùi hương hòa cùng khí chất riêng và lan chậm trên da.
-              </p>
-            </div>
-
-            <div class="tvc-controls">
-              <div class="usage-note">
-                <strong>30 ml</strong>
-                <span>Xịt trước giờ hẹn 15 phút, cách da 10–15 cm ở cổ, sau tai hoặc cổ tay.</span>
-              </div>
-              <button type="button" class="btn-outline-sm" id="replay-model-btn">Phát tự động cảnh bắt chai</button>
-              <div class="tvc-progress" aria-hidden="true"><span id="model-bar"></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         CHAPTER IV — WEBGL 3D SILK FILAMENTS & OPTICAL GLASS ARMOR CHAMBER
-         ================================================================ -->
-    <section class="chapter chapter-chamber" id="lop-giap">
+    <section class="act act-chamber" id="lop-giap">
       <div class="wrap chamber-layout">
         <div class="chamber-left reveal">
           <h2 class="chamber-word">Lớp giáp</h2>
           <p class="chamber-copy">
-            Hộp kéo đen nhám dập bạc ánh kim chiếc mũ giáp chiến binh. Thân chai thủy tinh vuông 30 ml đen sâu từ vai chuyển sắc hổ phách dưới đáy, đi cùng vòi xịt mạ vàng nguyên khối.
+            Hộp kéo đen nhám dập bạc ánh kim chiếc mũ giáp chiến binh. Thân chai thủy tinh vuông 30 ml đen sâu từ vai chuyển sắc hổ phách dưới đáy, vòi xịt mạ vàng nguyên khối.
           </p>
         </div>
 
-        <div class="mb-chamber-visual" aria-hidden="true">
-          <div class="mb-glass-pillar">
-            <img src="anh/bottle-capped.webp" alt="Chai nước hoa nam Malvador 30 ml" draggable="false">
-          </div>
-        </div>
+        <div class="chamber-spacer" aria-hidden="true"></div>
 
         <div class="chamber-right reveal">
           <h2 class="chamber-word right">hổ phách.</h2>
@@ -286,20 +217,20 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER V — UNIFIED NOIR EDITORIAL LOOKBOOK (Zero Caption Clutter)
+         ACT V — BỘ ẢNH NGƯỜI MẪU THẬT (100% Real Drive Model Photography 2x Retina)
          ================================================================ -->
     <section class="solid-section lookbook-section" id="hinh-anh">
       <div class="wrap">
         <div class="section-header-split reveal">
           <h2 class="display-h2">Thức tỉnh<br>bản lĩnh.</h2>
           <p class="section-aside">
-            Bộ ảnh thực tế Malvador 30 ml — gọn trong túi áo vest, túi tập hay hành lý công tác. Chạm vào từng ảnh để xem độ nét nguyên bản.
+            Hình ảnh thực tế người mẫu &amp; phiên bản Malvador 30 ml — gọn trong túi áo vest, túi tập hay hành lý công tác. Chạm vào từng ảnh để xem độ nét nguyên bản.
           </p>
         </div>
 
         <div class="noir-grid reveal">
-          <button type="button" class="noir-tile tall" data-zoom="anh/mau-mist-1.webp" data-alt="Mẫu nam xịt nước hoa Malvador">
-            <img src="anh/mau-mist-1.webp" alt="Mẫu nam xịt nước hoa Malvador" loading="lazy" draggable="false">
+          <button type="button" class="noir-tile tall" data-zoom="anh/mau-mist-1.webp" data-alt="Người mẫu xịt nước hoa nam Malvador">
+            <img src="anh/mau-mist-1.webp" alt="Người mẫu xịt nước hoa nam Malvador" loading="lazy" draggable="false">
           </button>
           <button type="button" class="noir-tile" data-zoom="anh/mau-mist-2.webp" data-alt="Làn sương hương nước hoa nam Malvador">
             <img src="anh/mau-mist-2.webp" alt="Làn sương hương nước hoa nam Malvador" loading="lazy" draggable="false">
@@ -307,18 +238,18 @@
           <button type="button" class="noir-tile" data-zoom="anh/unbox-noir.webp" data-alt="Hộp mũ giáp ánh bạc và chai Malvador 30 ml">
             <img src="anh/unbox-noir.webp" alt="Hộp mũ giáp ánh bạc và chai Malvador 30 ml" loading="lazy" draggable="false">
           </button>
-          <button type="button" class="noir-tile" data-zoom="anh/mau-chest.webp" data-alt="Nước hoa nam Malvador 30 ml trên nền tối">
-            <img src="anh/mau-chest.webp" alt="Nước hoa nam Malvador 30 ml trên nền tối" loading="lazy" draggable="false">
+          <button type="button" class="noir-tile" data-zoom="anh/mau-chest.webp" data-alt="Người mẫu cầm chai nước hoa nam Malvador 30 ml">
+            <img src="anh/mau-chest.webp" alt="Người mẫu cầm chai nước hoa nam Malvador 30 ml" loading="lazy" draggable="false">
           </button>
-          <button type="button" class="noir-tile" data-zoom="anh/mau-neck.webp" data-alt="Xịt nước hoa nam Malvador vùng cổ và vai">
-            <img src="anh/mau-neck.webp" alt="Xịt nước hoa nam Malvador vùng cổ và vai" loading="lazy" draggable="false">
+          <button type="button" class="noir-tile" data-zoom="anh/mau-neck.webp" data-alt="Người mẫu xịt nước hoa nam Malvador vùng cổ và vai">
+            <img src="anh/mau-neck.webp" alt="Người mẫu xịt nước hoa nam Malvador vùng cổ và vai" loading="lazy" draggable="false">
           </button>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CHAPTER VI — BOUTIQUE ACQUISITION (Live Obsidian Product Switcher)
+         ACT VI — CHỌN PHIÊN BẢN & ĐẶT HÀNG CHÍNH HÃNG UMIBIO
          ================================================================ -->
     <section class="solid-section boutique-section" id="dat-hang">
       <div class="wrap">
@@ -327,7 +258,7 @@
             <h2 class="display-h2">Chọn phiên bản<br>Malvador.</h2>
 
             <div class="boutique-stage" id="boutique-stage">
-              <img id="boutique-img" src="anh/unbox-noir.webp" alt="Bộ sản phẩm Malvador 30 ml" draggable="false">
+              <img id="boutique-img" src="anh/box-duo-tilt.webp" alt="Bộ sản phẩm Malvador 30 ml" draggable="false">
             </div>
 
             <div class="tier-list" role="radiogroup" aria-label="Chọn phiên bản Malvador">
@@ -438,7 +369,9 @@
     <img id="lightbox-img" src="anh/bottle-capped.webp" alt="">
   </div>
 
-  <script src="assets/webgl-stage.js"></script>
+  <script src="assets/three.min.js"></script>
+  <script src="assets/decal-data.js"></script>
+  <script src="assets/malvador-3d.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* ==========================================================================
-   MALVADOR v3 — ORCHESTRATOR
-   WebGL2 3D Stage Choreography + Scroll-Expanding Dual TVC + Boutique Logic
+   MALVADOR v4 — CONTINUOUS 3D SCROLL CHOREOGRAPHY ORCHESTRATOR
+   One Unbroken Journey: Hero -> 360° Cap Lift & 3D Spray -> 5600 Silk Filaments
+   -> 3D Optical Glass Chamber -> Real Drive Model Lookbook -> Boutique Order
    ========================================================================== */
 (() => {
   'use strict';
@@ -20,11 +21,11 @@
   window.addEventListener('load', () => setTimeout(finishPreloader, 360));
   setTimeout(finishPreloader, 1100);
 
-  /* 2. Header, Drawer & Active Nav */
+  /* 2. Header, Nav & Mobile Drawer */
   const header = qs('#site-header');
   const scrollLine = qs('#scroll-line');
   const navLinks = qsa('.nav a');
-  const navIds = ['hero', 'tvc-xit-huong', 'tang-huong', 'tvc-nguoi-mau', 'lop-giap', 'hinh-anh'];
+  const navIds = ['hero', 'tang-huong', 'sensfeel', 'lop-giap', 'hinh-anh'];
   const navSections = navIds.map(id => qs('#' + id)).filter(Boolean);
 
   const drawer = qs('#drawer');
@@ -38,166 +39,22 @@
   qs('#drawer-close')?.addEventListener('click', () => toggleDrawer(false));
   qsa('.drawer a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
 
-  /* 3. Scroll-Locked 1080p Cinema Scrubbing (Desktop) + Instant Fast-Cut Autoplay (Mobile) */
-  const sprayVideo = qs('#tvc-spray-video');
-  const modelVideo = qs('#tvc-model-video');
-  const sprayBar = qs('#spray-bar');
-  const modelBar = qs('#model-bar');
-  const sprayFrame = qs('#tvc-spray-frame');
-  const modelFrame = qs('#tvc-model-frame');
-  const secSpray = qs('#tvc-xit-huong');
-  const secModel = qs('#tvc-nguoi-mau');
-
-  let sprayManualUntil = 0;
-  let modelManualUntil = 0;
-  let spraySmoothT = 0;
-  let modelSmoothT = 0;
-
-  // On Mobile (<=768px), autoplay fast-cut 5.3s / 5.8s videos immediately when visible
-  const bindMobileAutoplay = vid => {
-    if (!vid || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(entries => {
-      if (window.innerWidth > 768) return;
-      entries.forEach(en => {
-        if (en.isIntersecting && en.intersectionRatio >= 0.25) {
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      });
-    }, { threshold: [0, 0.25, 0.6] });
-    io.observe(vid);
-  };
-  bindMobileAutoplay(sprayVideo);
-  bindMobileAutoplay(modelVideo);
-
-  // Beat jump controls for TVC #1 (snappy 5.37s timeline!)
-  const beatBtns = qsa('.beat-btn');
-  beatBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetTime = parseFloat(btn.dataset.time || '0');
-      beatBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (sprayVideo) {
-        sprayManualUntil = performance.now() + 5600;
-        try {
-          sprayVideo.currentTime = targetTime;
-          sprayVideo.play().catch(() => {});
-        } catch (_e) {}
-      }
-    });
-  });
-
-  qs('#replay-spray-btn')?.addEventListener('click', () => {
-    if (!sprayVideo) return;
-    sprayManualUntil = performance.now() + 5600;
-    try {
-      sprayVideo.currentTime = 0.05;
-      sprayVideo.play().catch(() => {});
-    } catch (_e) {}
-  });
-
-  qs('#replay-model-btn')?.addEventListener('click', () => {
-    if (!modelVideo) return;
-    modelManualUntil = performance.now() + 6000;
-    try {
-      modelVideo.currentTime = 0.05;
-      modelVideo.play().catch(() => {});
-    } catch (_e) {}
-  });
-
-  // Cancel manual autoplay smoothly if user manually scrolls the wheel inside a TVC chapter
-  window.addEventListener('wheel', () => {
-    if (window.innerWidth > 768) {
-      sprayManualUntil = 0;
-      modelManualUntil = 0;
-    }
+  /* 3. Mouse & Touch Pointer Tracking for Live 3D Bottle Parallax */
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !window.MALVADOR_3D) return;
+    window.MALVADOR_3D.mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    window.MALVADOR_3D.mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
 
-  // Drive a pinned TVC video directly with scroll progress (0% -> 100%) so user NEVER scrolls past the action!
-  const drivePinnedTvc = (section, frame, video, bar, manualUntil, smoothRef, now) => {
-    if (!section || !frame || !video) return smoothRef;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const dur = (video.duration && isFinite(video.duration)) ? video.duration : 5.5;
-
-    if (vw <= 768) {
-      if (bar && dur) bar.style.width = `${((video.currentTime || 0) / dur) * 100}%`;
-      return video.currentTime || 0;
-    }
-
-    const rc = section.getBoundingClientRect();
-    const travel = Math.max(section.offsetHeight - vh, 1);
-
-    // Smoothly expand clip-path from subtle frame to full 100% cinema right as top locks
-    const enter = smoothstep(vh * 0.72, 0, rc.top);
-    const leave = 1 - smoothstep(0, -vh * 0.45, rc.bottom - vh);
-    const open = clamp(Math.min(enter, leave), 0, 1);
-    frame.style.setProperty('--inset-y', `${((1 - open) * 3.8).toFixed(2)}%`);
-    frame.style.setProperty('--inset-x', `${((1 - open) * 4.2).toFixed(2)}%`);
-
-    // Map entire sticky scroll travel + slight entry lead-in smoothly across 0 -> dur
-    const rawProg = clamp((-rc.top + vh * 0.14) / (travel + vh * 0.14), 0, 1);
-    const targetT = rawProg * Math.max(dur - 0.04, 0.1);
-
-    if (now < manualUntil) {
-      if (video.paused) video.play().catch(() => {});
-      smoothRef = video.currentTime || 0;
-    } else if (rc.top < vh && rc.bottom > 0) {
-      if (!video.paused) video.pause();
-      smoothRef = lerp(smoothRef, targetT, 0.22);
-      if (Math.abs((video.currentTime || 0) - smoothRef) > 0.02) {
-        try { video.currentTime = smoothRef; } catch (_e) {}
-      }
-    } else {
-      if (!video.paused) video.pause();
-    }
-
-    if (bar && dur) bar.style.width = `${clamp((smoothRef / dur) * 100, 0, 100)}%`;
-    return smoothRef;
-  };
-
-  const updateCinemaHud = now => {
-    spraySmoothT = drivePinnedTvc(secSpray, sprayFrame, sprayVideo, sprayBar, sprayManualUntil, spraySmoothT, now);
-    modelSmoothT = drivePinnedTvc(secModel, modelFrame, modelVideo, modelBar, modelManualUntil, modelSmoothT, now);
-
-    if (sprayVideo) {
-      const t = spraySmoothT;
-      const activeKey = t < 1.05 ? '0.1' : t < 3.45 ? '1.2' : '3.6';
-      beatBtns.forEach(b => b.classList.toggle('active', b.dataset.time === activeKey));
-    }
-  };
-
-  /* 4. WebGL2 + 3D Bottle Stage Scroll Choreography (Acts I & IV) */
-  const stage3d = qs('#stage-3d');
-  const chromeWord = qs('#chrome-word');
-  const bottleRig = qs('#bottle-rig');
-  const bottleCard = qs('#bottle-card');
-  const secHero = qs('#hero');
+  /* 4. Continuous Seamless Scroll Mapping -> Three.js 3D Scene (Acts I -> IV) */
+  const chromeBackdrop = qs('#chrome-backdrop');
+  const sprayPill = qs('#spray-pill');
+  const secScent = qs('#tang-huong');
+  const secSens = qs('#sensfeel');
   const secChamber = qs('#lop-giap');
   const secLookbook = qs('#hinh-anh');
 
-  let mx = 0, my = 0, smx = 0, smy = 0;
-  window.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    mx = (e.clientX / window.innerWidth - 0.5) * 2;
-    my = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  const cur = {
-    stageOpacity: 1,
-    wordOpacity: 1,
-    bottleY: 0,
-    bottleScale: 1,
-    beamStrength: 1,
-    beamWarmth: 0.08,
-    filamentStrength: 0.16,
-    chamberStrength: 0
-  };
-
-  const startTime = performance.now();
-  const loop = now => {
-    const t = (now - startTime) * 0.001;
+  const updateScroll = () => {
     const sy = window.scrollY;
     const vw = window.innerWidth;
     const vh = Math.max(window.innerHeight, 600);
@@ -206,101 +63,119 @@
     if (scrollLine) scrollLine.style.width = `${(sy / maxS) * 100}%`;
     header?.classList.toggle('scrolled', sy > 32);
 
-    // Active nav tracking
     let curId = 'hero';
     for (const s of navSections) {
       if (s.offsetTop - vh * 0.45 <= sy) curId = s.id;
     }
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + curId));
 
-    // Drive scroll-scrubbed pinned 1080p TVC theaters
-    updateCinemaHud(now);
+    const tScent = secScent ? secScent.offsetTop : vh;
+    const tSens = secSens ? secSens.offsetTop : vh * 2.2;
+    const tChamb = secChamber ? secChamber.offsetTop : vh * 3.3;
+    const tLook = secLookbook ? secLookbook.offsetTop : vh * 4.5;
 
-    // Compute targets for Hero (Act I) and WebGL Chamber (Act IV)
-    const heroExit = secSpray ? smoothstep(secHero.offsetTop + vh * 0.25, secSpray.offsetTop - vh * 0.12, sy) : 0;
-    const chamberTop = secChamber ? secChamber.offsetTop : vh * 5;
-    const lookbookTop = secLookbook ? secLookbook.offsetTop : vh * 6.5;
+    // 4 seamless continuous weights across the single unbroken 3D world
+    const w1 = smoothstep(tScent - vh * 0.72, tScent - vh * 0.05, sy); // Hero -> Act II (Cap Lift & 3D Spray!)
+    const w2 = smoothstep(tSens - vh * 0.72, tSens - vh * 0.05, sy);   // Act II -> Act III (6,200 3D Silk Filaments!)
+    const w3 = smoothstep(tChamb - vh * 0.72, tChamb - vh * 0.05, sy); // Act III -> Act IV (3D Optical Glass Chamber!)
+    const w4 = smoothstep(tLook - vh * 0.82, tLook - vh * 0.08, sy);   // Act IV -> Act V (Real Model Lookbook)
 
-    const chamberIn = smoothstep(chamberTop - vh * 0.72, chamberTop - vh * 0.08, sy);
-    const chamberOut = smoothstep(lookbookTop - vh * 0.78, lookbookTop - vh * 0.15, sy);
-    const inChamber = chamberIn * (1 - chamberOut);
-    const inHero = 1 - heroExit;
+    const isMob = vw <= 768;
 
-    const tgtStage = clamp(Math.max(inHero, inChamber), 0, 1);
-    const tgtWord = inHero;
-    const tgtBottleY = lerp(0, -48, heroExit) * (1 - chamberIn) + lerp(44, 0, chamberIn) * chamberIn - chamberOut * 90;
-    const tgtBottleScale = lerp(1.0, 0.86, inChamber);
-    const tgtBeam = clamp(inHero * 1.0 + inChamber * 0.72, 0.08, 1.0);
-    const tgtWarmth = lerp(0.06, 0.22, inChamber);
-    const tgtFilaments = clamp(inHero * 0.18 + inChamber * 1.0, 0.06, 1.0);
-    const tgtChamber = inChamber;
+    // Bottle 3D coordinates: ONE CONTINUOUS PATH (Zero cuts!)
+    let x = isMob ? 0 : lerp(0, -1.62, w1);
+    x = lerp(x, 0, w2);
 
-    const k = 0.09;
-    cur.stageOpacity = lerp(cur.stageOpacity, tgtStage, 0.12);
-    cur.wordOpacity = lerp(cur.wordOpacity, tgtWord, k);
-    cur.bottleY = lerp(cur.bottleY, tgtBottleY, k);
-    cur.bottleScale = lerp(cur.bottleScale, tgtBottleScale, k);
-    cur.beamStrength = lerp(cur.beamStrength, tgtBeam, k);
-    cur.beamWarmth = lerp(cur.beamWarmth, tgtWarmth, k);
-    cur.filamentStrength = lerp(cur.filamentStrength, tgtFilaments, k);
-    cur.chamberStrength = lerp(cur.chamberStrength, tgtChamber, k);
+    let y = isMob ? lerp(0.32, 0.95, w1) : lerp(-0.04, -0.06, w1);
+    y = lerp(y, isMob ? 0.68 : 0.16, w2);
+    y = lerp(y, isMob ? -0.02 : -0.10, w3);
+    y = lerp(y, 3.8, w4);
 
-    smx = lerp(smx, mx, 0.065);
-    smy = lerp(smy, my, 0.065);
+    let scale = isMob ? lerp(0.64, 0.58, w1) : lerp(1.0, 1.04, w1);
+    scale = lerp(scale, isMob ? 0.60 : 0.92, w2);
+    scale = lerp(scale, isMob ? 0.48 : 0.78, w3);
 
-    // Push smooth uniforms to WebGL2 stage
-    if (window.MALVADOR_GL) {
-      window.MALVADOR_GL.mouseX = smx;
-      window.MALVADOR_GL.mouseY = -smy;
-      window.MALVADOR_GL.beamStrength = cur.beamStrength;
-      window.MALVADOR_GL.beamWarmth = cur.beamWarmth;
-      window.MALVADOR_GL.filamentStrength = cur.filamentStrength;
-      window.MALVADOR_GL.chamberStrength = cur.chamberStrength;
-      window.MALVADOR_GL.chamberX = smx * 0.025;
-      window.MALVADOR_GL.chamberY = -smy * 0.02;
+    // Clean three-quarter showcase rotation — gold helmet & MALVADOR face ALWAYS stay heroically visible!
+    // Hero (0) -> Act II (+0.38 rad facing right toward scent notes!) -> Act III (-0.34 rad) -> Act IV (0 front-center!)
+    let rotY = lerp(0, 0.38, w1);
+    rotY = lerp(rotY, -0.34, w2);
+    rotY = lerp(rotY, 0, w3);
+
+    let rotX = lerp(0.02, 0.06, w1);
+    rotX = lerp(rotX, -0.04, w2);
+    rotX = lerp(rotX, 0.02, w3);
+
+    // Tilt 14° right in Act II so 3D gold atomizer fires spray plume cleanly rightward toward the 3 scent notes!
+    let rotZ = lerp(0, isMob ? -0.14 : -0.22, w1);
+    rotZ = lerp(rotZ, 0.06, w2);
+    rotZ = lerp(rotZ, 0, w3);
+
+    // 3D Cap lifts smoothly straight up during Act II & closes cleanly back on in Act III/IV!
+    const capLift = clamp(w1 * (1 - w2 * 1.15), 0, 1);
+    const sprayAuto = clamp((w1 - 0.25) * 1.6 * (1 - w2 * 1.6), 0, 1);
+
+    // Volumetric spotlight, 6,200 3D silk filaments, and centered 3D Optical Fresnel Glass Chamber
+    const beamStrength = clamp(1.0 - w4, 0, 1);
+    const beamWarmth = clamp(0.03 + w1 * 0.26 * (1 - w2) + w3 * 0.12, 0, 0.36);
+    const beamShiftX = isMob ? 0 : lerp(0, -0.24, w1 * (1 - w2));
+    const filaments = clamp((0.14 + w2 * 0.92) * (1 - w4), 0, 1);
+    const chamberOpacity = clamp(w3 * (1 - w4), 0, 1);
+    const chamberY = lerp(1.5, isMob ? 0.04 : 0.02, w3) + w4 * 3.8;
+    const wordOpacity = clamp((1 - w1 * 0.72) * (1 - w2 * 0.9), 0, 1);
+    const wordX = -w1 * 0.55;
+    const stageOpacity = 1 - w4;
+
+    if (window.MALVADOR_3D) {
+      Object.assign(window.MALVADOR_3D.target, {
+        x, y, z: 0,
+        scale, rotX, rotY, rotZ,
+        capLift, sprayAuto,
+        beamStrength, beamWarmth, beamShiftX,
+        filaments, chamberOpacity, chamberY, wordOpacity, wordX, stageOpacity
+      });
     }
 
-    // Drive Desktop 3D Chrome Wordmark & Levitating Bottle
-    if (vw > 768 && stage3d) {
-      stage3d.style.opacity = cur.stageOpacity.toFixed(3);
-      if (chromeWord) {
-        chromeWord.style.opacity = cur.wordOpacity.toFixed(3);
-        chromeWord.style.transform = `translate3d(${(-smx * 18).toFixed(1)}px, ${(-smy * 10).toFixed(1)}px, 0)`;
-      }
-      if (bottleRig && bottleCard) {
-        const floatY = Math.sin(t * 1.35) * 10;
-        const rotY = Math.sin(t * 0.72) * 8 + smx * 16;
-        const rotX = -smy * 11;
-        const rotZ = Math.cos(t * 0.9) * 1.4;
-        bottleRig.style.transform = `translate3d(${(smx * 14).toFixed(1)}px, ${(cur.bottleY + floatY).toFixed(1)}px, 0) scale(${cur.bottleScale.toFixed(3)})`;
-        bottleCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+    // Hide DOM fallback wordmark (now rendered in true 3D physically BEHIND the bottle!)
+    if (chromeBackdrop) chromeBackdrop.style.display = 'none';
+
+    // Floating spray trigger tracks bottle horizontally on Desktop; on Mobile shows only in Act II (never covers Hero CTA or Act IV dossier!)
+    if (sprayPill) {
+      const hidePill = isMob ? (w1 < 0.35 || w2 > 0.45) : (w4 > 0.2);
+      sprayPill.classList.toggle('hidden', hidePill);
+      if (!isMob) {
+        sprayPill.style.setProperty('--pill-x', `${(x * 165).toFixed(1)}px`);
+      } else {
+        sprayPill.style.setProperty('--pill-x', '0px');
       }
     }
-
-    requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
 
-  /* 5. Boutique Dynamic Product Switcher & Reservation Form */
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  window.addEventListener('resize', updateScroll, { passive: true });
+  updateScroll();
+
+  /* 5. Interactive 3D Mist Spray Actions (Hero + Floating Pill + Scent Tiers) */
+  const fire3DSpray = (warm = 1.0) => {
+    window.MALVADOR_3D?.triggerSpray(warm);
+  };
+  sprayPill?.addEventListener('click', () => fire3DSpray(1.0));
+  qs('#hero-spray-link')?.addEventListener('click', () => fire3DSpray(1.0));
+
+  const scentRows = qsa('.scent-row');
+  const TIER_WARM = { dau: 0.72, giua: 1.0, cuoi: 1.15 };
+  scentRows.forEach(row => {
+    row.addEventListener('click', () => {
+      scentRows.forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      fire3DSpray(TIER_WARM[row.dataset.tier] || 1.0);
+    });
+  });
+
+  /* 6. Boutique Dynamic Product Switcher & Reservation Form */
   const PKGS = {
-    '1': {
-      name: '01 Chai Malvador (30 ml)',
-      price: '749.000đ',
-      short: '1 Chai · 30 ml',
-      img: 'anh/bottle-capped.webp'
-    },
-    '2': {
-      name: 'Combo 2 Chai Malvador (2 × 30 ml)',
-      price: '1.399.000đ',
-      short: 'Combo 2 · Tiết kiệm 99K',
-      img: 'anh/unbox-noir.webp'
-    },
-    '3': {
-      name: 'Combo 3 Chai Malvador (3 × 30 ml)',
-      price: '1.999.000đ',
-      short: 'Combo 3 · Tiết kiệm 248K',
-      img: 'anh/box-duo-tilt.webp'
-    }
+    '1': { name: '01 Chai Malvador (30 ml)', price: '749.000đ', short: '1 Chai · 30 ml', img: 'anh/bottle-capped.webp' },
+    '2': { name: 'Combo 2 Chai Malvador (2 × 30 ml)', price: '1.399.000đ', short: 'Combo 2 · Tiết kiệm 99K', img: 'anh/unbox-noir.webp' },
+    '3': { name: 'Combo 3 Chai Malvador (3 × 30 ml)', price: '1.999.000đ', short: 'Combo 3 · Tiết kiệm 248K', img: 'anh/box-duo-tilt.webp' }
   };
   let chosen = '3';
   const tierRows = qsa('.tier-row');
@@ -345,7 +220,7 @@
     orderForm.reset();
   });
 
-  /* 6. Lightbox */
+  /* 7. Lightbox */
   const lb = qs('#lightbox'), lbImg = qs('#lightbox-img');
   const openLb = (src, alt) => {
     if (!lb || !lbImg) return;
@@ -364,7 +239,7 @@
   lb?.addEventListener('click', e => { if (e.target === lb) closeLb(); });
   window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); toggleDrawer(false); } });
 
-  /* 7. Scroll Reveal */
+  /* 8. Scroll Reveal */
   const reveals = qsa('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
